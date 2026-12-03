@@ -7,7 +7,8 @@ This portfolio separates public evidence from private source material.
 - Fictional internal-tool titles, IDs, filenames and fixture data
 - Reconstructed HTML demos showing workflow behavior
 - Sanitized illustrative code excerpts
-- Authorized public K-Taekwondo branding, public page link and public calendar imagery
+- Authorized public K-Taekwondo details, public page link and public calendar imagery
+- Fictional K-TKD One students, ID numbers, QR patterns and audit values
 
 ## Private Material Excluded
 

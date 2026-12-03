@@ -3,8 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Interactive media operations engineering portfolio systems dashboard.">
-    <title>Media Operations Systems</title>
+    <meta name="description" content="Ali Aslam: production workflow systems, media operations tools, computer-vision prototypes and the K-TKD One studio operations platform.">
+    <meta property="og:title" content="Ali Aslam | Production Workflow Systems">
+    <meta property="og:description" content="Media operations tools, computer-vision prototypes and the K-TKD One studio operations platform.">
+    <meta property="og:type" content="website">
+    <title>Ali Aslam | Production Workflow Systems</title>
     <link rel="icon" href="data:,">
     <style>
       :root {
@@ -436,6 +439,7 @@
 
       .terminal-head {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
@@ -445,6 +449,8 @@
 
       .terminal-actions {
         display: flex;
+        min-width: 0;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: flex-end;
         gap: 8px;
@@ -476,8 +482,8 @@
       }
 
       .demo-note {
-        color: #6b7280;
-        font-size: 8px;
+        color: #8b93a1;
+        font-size: 9px;
         text-align: right;
         text-transform: uppercase;
       }
@@ -966,8 +972,147 @@
         object-fit: cover;
       }
 
-      .library-visual-calendar img {
-        object-position: top;
+      .library-visual-ktkd img {
+        object-position: center;
+        background: #0b1e36;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .hero-button {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        padding: 9px 16px;
+        border: 1px solid var(--border-active);
+        border-radius: 6px;
+        color: var(--text-primary);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+      }
+
+      .hero-button:hover {
+        border-color: var(--accent-vision);
+        color: var(--accent-vision);
+      }
+
+      .hero-button-primary {
+        border-color: var(--accent-vision);
+        background: var(--accent-vision);
+        color: #031318;
+      }
+
+      .hero-button-primary:hover {
+        background: transparent;
+      }
+
+      .hero-button:focus-visible,
+      .flagship-visual:focus-visible {
+        outline: 2px solid var(--accent-vision);
+        outline-offset: 3px;
+      }
+
+      .flagship {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 32px;
+        align-items: center;
+        margin: 28px 0;
+        padding: 28px;
+        border: 1px solid rgba(96, 165, 250, 0.35);
+        border-radius: 12px;
+        background:
+          radial-gradient(circle at 0% 100%, rgba(200, 16, 46, 0.16), transparent 45%),
+          radial-gradient(circle at 100% 0%, rgba(31, 95, 191, 0.22), transparent 50%),
+          #0c1422;
+      }
+
+      .flagship-eyebrow {
+        color: #60a5fa;
+      }
+
+      .flagship h2 {
+        margin: 0;
+        font-size: 40px;
+        line-height: 1.05;
+      }
+
+      .flagship-lede {
+        margin: 12px 0 0;
+        color: #c7d2e0;
+        font-size: 16px;
+      }
+
+      .flagship-points {
+        display: grid;
+        gap: 10px;
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .flagship-points li {
+        padding-left: 14px;
+        border-left: 2px solid #60a5fa;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      .flagship-points b {
+        color: var(--text-primary);
+      }
+
+      .flagship-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 20px 0 0;
+      }
+
+      .flagship-stats div {
+        padding: 10px 12px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .flagship-stats dt {
+        color: var(--text-muted);
+        font-size: 10px;
+        text-transform: uppercase;
+      }
+
+      .flagship-stats dd {
+        margin: 2px 0 0;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .flagship-visual {
+        display: block;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+        transition: transform var(--transition), border-color var(--transition);
+      }
+
+      .flagship-visual:hover {
+        border-color: #60a5fa;
+        transform: translateY(-2px);
+      }
+
+      .flagship-visual img {
+        display: block;
+        width: 100%;
+        height: auto;
       }
 
       .library-visual-keyframe img {
@@ -1149,6 +1294,10 @@
         .library-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
+        .flagship {
+          grid-template-columns: 1fr;
+        }
       }
 
       @media (max-width: 680px) {
@@ -1184,7 +1333,20 @@
         }
 
         h1 {
-          font-size: 38px;
+          font-size: 34px;
+        }
+
+        .flagship {
+          padding: 18px;
+        }
+
+        .flagship h2 {
+          font-size: 32px;
+        }
+
+        .hero-button {
+          flex: 1 1 auto;
+          justify-content: center;
         }
 
         .control-station {
@@ -1251,15 +1413,17 @@
     </style>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to systems</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="topbar">
       <div class="shell topbar-inner">
-        <a class="brand" href="index.html" aria-label="Media Operations Systems home">
-          <span class="brand-copy"><strong>OPS//SYSTEMS</strong><small>LLM / AI</small></span>
+        <a class="brand" href="index.html" aria-label="Ali Aslam portfolio home">
+          <span class="brand-copy"><strong>ALI ASLAM</strong><small>Production Workflow Systems</small></span>
         </a>
         <nav class="top-links" aria-label="Portfolio links">
+          <a href="#flagship">K-TKD One</a>
           <a href="#projects">Projects</a>
+          <a href="about.html">About</a>
           <a href="docs/resume.txt">Resume</a>
           <a href="https://github.com/Ali1128/ali-aslam-portfolio" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/aliaslam2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -1271,14 +1435,44 @@
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
           <p class="eyebrow">Media operations / vision systems / verification</p>
-          <h1 id="page-title">Intelligence workflows.</h1>
-          <p>Interactive media operations, computer-vision, and verification projects. Built with Codex, Gemini, Claude Code, and human review where those tools improved the workflow.</p>
+          <h1 id="page-title">Tools that production teams actually run on.</h1>
+          <p>I'm Ali Aslam. I've coordinated media and VFX production at Crunchyroll, The Mill and The Third Floor, and I build the operator tools, verification checks and computer-vision prototypes those workflows need, including a live operations platform for a network of Taekwondo studios. Built with Codex, Gemini and Claude Code, with a person approving every consequential step.</p>
+          <div class="hero-actions">
+            <a class="hero-button hero-button-primary" href="#flagship">See the flagship build</a>
+            <a class="hero-button" href="#projects">Browse all projects</a>
+            <a class="hero-button" href="docs/resume.txt">Resume</a>
+          </div>
         </div>
         <aside class="runtime-status" aria-label="Dashboard runtime status">
           <span>Interface</span><strong>ONLINE</strong>
           <span>Dataset</span><strong>SANITIZED</strong>
           <span>Review</span><strong>HUMAN-IN-LOOP</strong>
         </aside>
+      </section>
+
+      <section class="flagship" id="flagship" aria-labelledby="flagship-title">
+        <div class="flagship-copy">
+          <p class="eyebrow flagship-eyebrow">Flagship build / live production platform</p>
+          <h2 id="flagship-title">K-TKD One</h2>
+          <p class="flagship-lede">One trilingual web app that runs the daily administration of a network of Korean Taekwondo studios: front-desk check-in, students and families, ID cards with QR codes that never change, belt testing, enrollment and recorded payments.</p>
+          <ul class="flagship-points">
+            <li><b>Phone-first, in their language.</b> English, Korean and Spanish, designed for studio owners who run the business from a phone.</li>
+            <li><b>Safe by default.</b> Studio permissions enforced on the server and database, retry-safe saves and an Undo for every check-in.</li>
+            <li><b>Shipped in small steps.</b> Every change is previewed on a protected test site and released with a recorded rollback.</li>
+          </ul>
+          <dl class="flagship-stats">
+            <div><dt>Languages</dt><dd>3</dd></div>
+            <div><dt>Studio network</dt><dd>11</dd></div>
+            <div><dt>Automated tests</dt><dd>3,000+</dd></div>
+          </dl>
+          <div class="hero-actions">
+            <a class="hero-button hero-button-primary" href="projects/ktkd-one/index.html">Read the case study</a>
+            <a class="hero-button" href="projects/ktkd-one/index.html#demonstration">Try the fictional demo</a>
+          </div>
+        </div>
+        <a class="flagship-visual" href="projects/ktkd-one/index.html" aria-label="Open the K-TKD One case study">
+          <img src="assets/images/ktkd-one-preview.svg" alt="Fictional K-TKD One check-in list beside a sample student ID card">
+        </a>
       </section>
 
       <section class="control-station" id="system-controls" aria-labelledby="controls-title">
@@ -1486,12 +1680,12 @@
           </article>
 
           <article class="library-card">
-            <div class="library-visual library-visual-calendar"><img src="assets/images/ktaekwondo-calendar-dashboard.png" alt="Sanitized Softr-style calendar operations dashboard and public preview"></div>
+            <div class="library-visual library-visual-ktkd"><img src="assets/images/ktkd-one-preview.svg" alt="Fictional K-TKD One check-in list beside a sample student ID card"></div>
             <div class="library-copy">
-              <div class="library-meta"><span>Publishing</span><span>Live public system</span></div>
-              <h3>K-Taekwondo Calendar</h3>
-              <p>Multi-studio schedule publishing from Airtable through a controlled public calendar workflow.</p>
-              <div class="library-actions"><a href="projects/ktaekwondo-calendar/index.html">Case study</a><a href="https://www.k-taekwondo.com/test" target="_blank" rel="noopener noreferrer">Live site</a></div>
+              <div class="library-meta"><span>Operations platform</span><span>Live production</span></div>
+              <h3>K-TKD One</h3>
+              <p>Multi-studio Taekwondo operations: check-in, students, stable-QR ID cards, belt testing and enrollment, in English, Korean and Spanish.</p>
+              <div class="library-actions"><a href="projects/ktkd-one/index.html">Case study</a><a href="projects/ktkd-one/index.html#demonstration">Fictional demo</a></div>
             </div>
           </article>
 
@@ -1510,7 +1704,11 @@
 
     <footer class="footer">
       <div class="shell footer-inner">
+        <p class="footer-note">&copy; 2026 Ali Aslam &middot; Demonstration values on this site are fictional.</p>
         <nav class="footer-links" aria-label="Footer links">
+          <a href="projects.html">Projects</a>
+          <a href="about.html">About</a>
+          <a href="docs/resume.txt">Resume</a>
           <a href="https://github.com/Ali1128/ali-aslam-portfolio" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/aliaslam2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </nav>

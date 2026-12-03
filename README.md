@@ -12,7 +12,7 @@ Repository reference: <https://github.com/Ali1128/ali-aslam-portfolio>
 - Asset Status Reconciliation
 - VMAF Video Quality Check
 - Anime OP/ED Timecodes
-- K-Taekwondo Calendar
+- K-TKD One (multi-studio Taekwondo operations platform)
 - Instructional Keyframes
 
 ## File Structure
@@ -29,7 +29,7 @@ Repository reference: <https://github.com/Ali1128/ali-aslam-portfolio>
 │   ├── asset-reconciliation/
 │   ├── video-version-comparison/
 │   ├── op-ed-detection/
-│   ├── ktaekwondo-calendar/
+│   ├── ktkd-one/
 │   └── ktaekwondo-keyframes/
 ├── assets/
 │   ├── data/
@@ -60,7 +60,7 @@ The interactive demos are public reconstructions with fictional internal-tool da
 - Inventory demo data is embedded in `script.js` and mirrored in `assets/data/demo-inventory.json`.
 - Reconciliation fixture rows are mirrored in `assets/data/reconciliation-fixtures.json`.
 - Sanitized code examples are collected in `assets/code/sanitized-excerpts.md`.
-- K-Taekwondo uses authorized public project details and public calendar imagery only.
+- K-TKD One uses fictional students, numbers and values only, plus authorized public K-Taekwondo details and earlier public calendar imagery. No private hosts, project identifiers or records are included.
 
 ## Add Or Update A Project
 

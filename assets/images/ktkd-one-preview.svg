@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+  <title id="t">K-TKD One fictional preview</title>
+  <desc id="d">Fictional illustration of a front-desk check-in list beside a sample student ID card with a QR code. All names and numbers are invented.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1e36"/>
+      <stop offset="1" stop-color="#15304d"/>
+    </linearGradient>
+    <linearGradient id="glowR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c8102e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#c8102e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glowB" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#1f5fbf" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#1f5fbf" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="photo"><rect x="770" y="214" width="150" height="190" rx="10"/></clipPath>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <circle cx="160" cy="620" r="320" fill="url(#glowR)" opacity="0.45"/>
+  <circle cx="1080" cy="80" r="300" fill="url(#glowB)" opacity="0.5"/>
+
+  <!-- Check-in panel -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+    <rect x="70" y="80" width="520" height="540" rx="22" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="104" y="132" fill="#9fb7d6" font-size="18" font-weight="700" letter-spacing="2">FRONT DESK · DEMO</text>
+    <text x="104" y="172" fill="#ffffff" font-size="32" font-weight="800">Check in</text>
+    <rect x="104" y="196" width="452" height="50" rx="12" fill="#0b1e36" fill-opacity="0.7" stroke="#ffffff" stroke-opacity="0.2"/>
+    <text x="126" y="228" fill="#9fb7d6" font-size="19">Search name or student number…</text>
+
+    <g>
+      <rect x="104" y="268" width="452" height="76" rx="14" fill="#ffffff" fill-opacity="0.1"/>
+      <circle cx="146" cy="306" r="22" fill="#f4c542"/>
+      <text x="146" y="313" fill="#0b1e36" font-size="18" font-weight="800" text-anchor="middle">AK</text>
+      <text x="184" y="300" fill="#ffffff" font-size="21" font-weight="700">Alex Kim</text>
+      <text x="184" y="326" fill="#9fb7d6" font-size="16">P-0142 · Yellow belt</text>
+      <rect x="430" y="288" width="108" height="36" rx="18" fill="#2fbf71"/>
+      <text x="484" y="312" fill="#04220f" font-size="16" font-weight="800" text-anchor="middle">Checked in</text>
+    </g>
+    <g>
+      <rect x="104" y="358" width="452" height="76" rx="14" fill="#ffffff" fill-opacity="0.06"/>
+      <circle cx="146" cy="396" r="22" fill="#6aa9ff"/>
+      <text x="146" y="403" fill="#0b1e36" font-size="18" font-weight="800" text-anchor="middle">JR</text>
+      <text x="184" y="390" fill="#ffffff" font-size="21" font-weight="700">Jordan Reyes</text>
+      <text x="184" y="416" fill="#9fb7d6" font-size="16">G-0087 · Blue belt</text>
+      <rect x="430" y="378" width="108" height="36" rx="18" fill="#ffffff"/>
+      <text x="484" y="402" fill="#0b1e36" font-size="16" font-weight="800" text-anchor="middle">Check in</text>
+    </g>
+    <g>
+      <rect x="104" y="448" width="452" height="76" rx="14" fill="#ffffff" fill-opacity="0.06"/>
+      <circle cx="146" cy="486" r="22" fill="#e86a6a"/>
+      <text x="146" y="493" fill="#0b1e36" font-size="18" font-weight="800" text-anchor="middle">SP</text>
+      <text x="184" y="480" fill="#ffffff" font-size="21" font-weight="700">Sam Park</text>
+      <text x="184" y="506" fill="#9fb7d6" font-size="16">Trial · week 1 of 2</text>
+      <rect x="430" y="468" width="108" height="36" rx="18" fill="#ffffff"/>
+      <text x="484" y="492" fill="#0b1e36" font-size="16" font-weight="800" text-anchor="middle">Check in</text>
+    </g>
+    <text x="104" y="580" fill="#9fb7d6" font-size="16">EN · 한국어 · ES</text>
+    <text x="556" y="580" fill="#9fb7d6" font-size="16" text-anchor="end">Fictional data</text>
+  </g>
+
+  <!-- ID card -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+    <g transform="rotate(4 900 360)">
+      <rect x="740" y="110" width="320" height="446" rx="20" fill="#ffffff"/>
+      <rect x="740" y="110" width="58" height="446" rx="20" fill="#0b1e36"/>
+      <rect x="778" y="110" width="20" height="446" fill="#0b1e36"/>
+      <text x="769" y="300" fill="#ffffff" font-size="26" font-weight="800" text-anchor="middle" writing-mode="tb" letter-spacing="8">알렉스 김</text>
+      <rect x="814" y="132" width="226" height="10" rx="5" fill="#c8102e"/>
+      <rect x="814" y="148" width="160" height="10" rx="5" fill="#1f5fbf"/>
+      <g clip-path="url(#photo)" transform="translate(44 -40)">
+        <rect x="770" y="214" width="150" height="190" fill="#dfe6ef"/>
+        <circle cx="845" cy="290" r="40" fill="#b8c4d3"/>
+        <rect x="785" y="340" width="120" height="90" rx="50" fill="#b8c4d3"/>
+      </g>
+      <text x="1040" y="206" fill="#0b1e36" font-size="14" font-weight="800" text-anchor="end">STUDENT</text>
+      <text x="1040" y="226" fill="#5b6b80" font-size="13" text-anchor="end">P-0142</text>
+      <text x="814" y="402" fill="#0b1e36" font-size="26" font-weight="800">Alex Kim</text>
+      <rect x="814" y="414" width="226" height="16" rx="3" fill="#f4c542"/>
+      <rect x="814" y="414" width="226" height="16" rx="3" fill="none" stroke="#0b1e36" stroke-opacity="0.25"/>
+      <text x="814" y="456" fill="#5b6b80" font-size="13">Member until 08/31/2027</text>
+      <text x="814" y="476" fill="#5b6b80" font-size="13">WT 03/15/2027</text>
+      <g transform="translate(964 446)" fill="#0b1e36">
+        <rect x="0" y="0" width="76" height="76" fill="#ffffff" stroke="#0b1e36" stroke-width="2"/>
+        <rect x="6" y="6" width="20" height="20"/><rect x="50" y="6" width="20" height="20"/><rect x="6" y="50" width="20" height="20"/>
+        <rect x="11" y="11" width="10" height="10" fill="#ffffff"/><rect x="55" y="11" width="10" height="10" fill="#ffffff"/><rect x="11" y="55" width="10" height="10" fill="#ffffff"/>
+        <rect x="32" y="8" width="6" height="6"/><rect x="40" y="16" width="6" height="6"/><rect x="32" y="24" width="6" height="6"/>
+        <rect x="32" y="36" width="6" height="6"/><rect x="44" y="34" width="6" height="6"/><rect x="56" y="36" width="6" height="6"/>
+        <rect x="8" y="34" width="6" height="6"/><rect x="18" y="38" width="6" height="6"/><rect x="40" y="46" width="6" height="6"/>
+        <rect x="52" y="52" width="6" height="6"/><rect x="62" y="58" width="6" height="6"/><rect x="34" y="60" width="6" height="6"/>
+        <rect x="46" y="64" width="6" height="6"/><rect x="58" y="44" width="6" height="6"/>
+      </g>
+      <text x="814" y="536" fill="#0b1e36" font-size="12" font-weight="700" letter-spacing="1">QR STAYS THE SAME ON REPRINT</text>
+    </g>
+  </g>
+</svg>

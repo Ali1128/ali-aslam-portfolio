@@ -553,90 +553,106 @@ function scoreCandidateRange(range, signals) {
 }`
   },
   {
-    slug: "ktaekwondo-calendar",
-    title: "K-Taekwondo Calendar Operations",
-    shortTitle: "K-Taekwondo Calendar",
-    status: "Live web application and operations prototype",
-    role: "System designer, builder and workflow documenter",
-    period: "Client operations platform - 2026",
-    users: "Studio administrators, families, students and public website visitors",
-    scale: "Multi-studio schedule, event and information platform",
-    technologies: ["Squarespace", "Airtable", "Cloudflare Workers", "Softr", "HTML", "CSS", "JavaScript"],
-    output: "Public calendar widget, studio-specific schedules and operational admin flows",
-    type: "Live public web application",
-    purpose: "Uses Airtable as the operational source of truth, a Cloudflare Worker/API layer for secure public data delivery, custom HTML/CSS/JavaScript embedded in Squarespace and Softr portals for authenticated studio users.",
-    result: "Connected public-facing calendar presentation with maintainable studio operations data and role-based administrative workflows.",
-    visual: "Sanitized Softr-style operations dashboard and public calendar preview",
-    demo: "calendar",
+    slug: "ktkd-one",
+    title: "K-TKD One: Multi-Studio Taekwondo Operations Platform",
+    shortTitle: "K-TKD One",
+    status: "Live production platform in staged rollout",
+    role: "Product owner partner, system designer and AI-assisted builder",
+    period: "Client operations platform - 2026 to present",
+    users: "Studio owners and masters, instructors, front-desk staff, families and HQ",
+    scale: "Built for an 11-studio network; three studios in the current live rollout",
+    technologies: ["JavaScript (ES modules)", "Cloudflare Pages", "Cloudflare Workers", "TypeScript", "Supabase Postgres", "Row-level security", "pdf-lib", "Squarespace widgets"],
+    output: "One phone-first staff app for check-in, students, ID cards, belt testing, enrollment, schedules and recorded payments",
+    type: "Live operations platform",
+    purpose: "Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios.",
+    result: "One app for the studio day, with permissions and safe saves enforced on the server.",
+    visual: "Fictional front-desk workspace showing check-in, a stable-QR student ID and belt testing",
+    demo: "ktkdone",
     problem: [
-      "A multi-studio martial-arts organization needed public schedules and events that could stay aligned with operational updates.",
-      "Studio-specific details, monthly events, weekly schedules and information sections needed one maintainable source of truth.",
-      "Administrative editing had to remain separate from the public website presentation."
+      "Each studio ran its day across paper sign-in, spreadsheets, Google Forms, separate ID templates and a calendar tool, so the same student existed in several places that drifted apart.",
+      "Many studio owners are older, phone-only and more comfortable in Korean than English, so generic studio software and dense admin screens did not fit how they work.",
+      "Studios share some students and staff (for example two neighboring locations), but each studio still owns its own records, settings, prices and permissions."
     ],
     constraints: [
-      "Public pages can show authorized K-Taekwondo branding and public event information.",
-      "Private Airtable identifiers, Cloudflare configuration, private Softr settings and user details are excluded.",
-      "The final architecture must be documented from inspected public/local source, not guessed."
+      "Real student, family and payment data never appears in this case study; every name, number and value shown here is fictional.",
+      "No card processing: money is recorded only after it is actually received, so the system can never charge a family by mistake.",
+      "A student's QR code must never change when a card is reprinted for a new belt, photo or design.",
+      "Each change ships to a protected test environment first and goes live only on the owner's instruction, with a one-step rollback recorded beforehand."
     ],
     stakeholders: [
-      "Studio administrators editing schedules and events.",
-      "Families and students viewing public schedules.",
-      "Operators approving changes and maintaining information sections."
+      "Studio owners and masters checking students in, editing records and recording payments from a phone.",
+      "Instructors and office staff doing high-volume work at a desk: rosters, imports, photo review and batch ID printing.",
+      "Front-desk kiosks where students check themselves in with a QR card or student number.",
+      "Parents completing trial, enrollment and renewal forms reached from each studio's website."
     ],
     approach: [
-      "Use Airtable as the operational data source for studios, weekly schedules, monthly calendar events, event sessions, information sections, pending changes and publishing logs.",
-      "Serve public schedule payloads through a Cloudflare Worker/API layer so the Squarespace widget does not expose private credentials.",
-      "Use custom embedded HTML/CSS/JavaScript for the public calendar and Softr for authenticated studio-facing dashboards."
+      "Kept a dependency-light vanilla JavaScript front end on Cloudflare Pages so pages load fast on older phones and every screen can be released and rolled back on its own.",
+      "Put every read and write behind a Cloudflare Worker API that verifies the signed-in staff member and their studio assignments before touching data.",
+      "Stored data in Supabase Postgres with deny-by-default row-level security; business actions run as audited database functions that only the Worker can call.",
+      "Built ID cards, certificates and printed schedules as real PDFs with embedded fonts, exact card sizes and per-device print scaling, so studios print on their own printers.",
+      "Designed English, Korean and Spanish from the start, including Korean names on ID cards and Korean phonetic suggestions staff can review."
     ],
-    architecture: ["Softr studio dashboards", "Airtable operations tables", "Cloudflare Worker/API layer", "Squarespace embedded widget", "Public calendar users", "Publishing logs and review"],
-    workflow: ["Studio admin edits schedule", "Change reaches Airtable", "Restricted changes route to admin review", "Cloudflare returns public fields", "Squarespace widget refreshes", "Each studio sees applicable schedule and events"],
+    architecture: ["Staff web app (Cloudflare Pages)", "Front-desk kiosk mode", "Worker API: auth and studio scope", "Postgres functions with audit history", "PDF ID cards and certificates", "Public schedule and booking widgets"],
+    workflow: ["Student scans QR at the desk", "Worker checks studio and class", "Attendance saved once, with Undo", "Belt test results approved", "New rank flags an ID reprint", "Card reprinted with the same QR"],
     details: [
-      "Inspected source confirmed a public Squarespace widget, Airtable-backed payload handling and a Cloudflare Worker API layer.",
-      "The live test page uses a Worker-backed public data path and fallback data when live data is unavailable.",
-      "The platform supports weekly schedules, monthly events, event sessions, today views, overrides and English/Spanish presentation patterns."
+      "Modules include a Home dashboard, students and families, trials and enrollment, membership and WT renewal reminders, belt testing, tournaments, staff hours and pay review, recorded income, and published class schedules.",
+      "Check-in works three ways: staff search on a phone, staff camera scanning and a restricted kiosk that shows only minimal identity.",
+      "Every save carries a request ID and record version, so a dropped connection can be retried safely without creating duplicate attendance, payments or approvals.",
+      "Approved belt-test results update rank, ID card details and certificates together, and flag which cards still need to be printed.",
+      "Received Zelle and Venmo notices from connected mailboxes can be matched to students automatically, with anything ambiguous held for staff review.",
+      "Enrollment and renewal applications freeze the reviewed offer and legal wording at signing, and sending one to a family always needs a separate staff approval."
     ],
     safeguards: [
-      "Public code should never contain Airtable credentials or private admin URLs.",
-      "Studio-specific filtering limits what each public view needs to render.",
-      "Administrative review and publishing logs keep restricted changes visible before public presentation."
+      "Studio permissions are enforced on the server and in the database, never only in the browser.",
+      "Kiosk mode returns minimum identity only, never contact, fee or administrative data.",
+      "Retries reuse the original request, so an uncertain save can never be applied twice.",
+      "Releases go through a guard script that blocks previews to the live site and records the current deployment for one-step rollback.",
+      "Paper printing, approvals and messages are recorded only after a person confirms them."
     ],
     testing: [
-      "Checked public widget behavior from the live test page.",
-      "Reviewed local widget source for data-flow comments and fallback behavior.",
-      "Verified mobile and desktop presentation expectations through calendar screenshots and responsive layouts."
+      "About 2,000 automated front-end tests and more than 1,000 Worker and database tests, including tests against a local PostgreSQL database.",
+      "Each branch is deployed to a protected test site backed by a separate test database before release.",
+      "Browser checks at phone, tablet and desktop widths in English, Korean and Spanish.",
+      "Generated PDFs, such as ID cards and certificates, are rendered and inspected, not just created."
     ],
     results: [
-      "Created a maintainable path from operational schedule data to public website presentation.",
-      "Separated public display logic from private editing workflows.",
-      "Provided a live public page for review: https://www.k-taekwondo.com/test"
+      "Replaced separate sign-in sheets, ID templates and tracking spreadsheets with one shared student record per person.",
+      "Made daily owner tasks (check in, find a student, record a payment, print IDs) possible from a phone in Korean.",
+      "Shipped dozens of small, individually reversible releases at the owner's pace, without a big-bang cutover."
     ],
     limitations: [
-      "This case study intentionally omits private base IDs, private user records and administrative configuration.",
-      "The public demo on this portfolio is a documentation mockup, not the live editor.",
-      "Future production hardening would continue around auditing, versioning and admin ergonomics."
+      "This case study describes the system at a high level and omits private hosts, project identifiers, configuration and all real records.",
+      "The demo on this page is a fictional reconstruction, not the production app.",
+      "Native mobile apps, a general family portal and card payment processing are deliberately out of scope.",
+      "Physical printer, scanner and kiosk acceptance continues studio by studio."
     ],
     learned: [
-      "For small organizations, the strongest system is often a careful connection between familiar operational tools and a polished public view.",
-      "Fallback data and clear source-state indicators make live public widgets easier to troubleshoot."
+      "For non-technical owners, the most valuable features are often quiet guarantees: a QR that never changes, a save that cannot double-apply and an Undo that is always there.",
+      "Small, reversible releases with written rollback steps build more trust than a single launch day.",
+      "AI coding assistants (Claude Code and Codex) were most useful with clear written rules, strict tests and a person approving every release."
     ],
     next: [
-      "Add a fuller admin review dashboard.",
-      "Add publishing diff previews before changes go live.",
-      "Expand bilingual content QA and logging for multi-studio operations."
+      "Roll the validated setup out to the remaining studios with their own data and checks.",
+      "Expand the guided setup flow so a new studio can configure itself without HQ help.",
+      "Continue physical device and printer acceptance at each front desk."
     ],
-    codeLabel: "Worker-shaped public calendar payload transformation",
-    code: `// Sanitized illustrative excerpt
-async function buildPublicCalendarPayload(studioSlug, language) {
-  const records = await readScheduleSource(studioSlug);
+    codeLabel: "Retry-safe check-in through the Worker API",
+    code: `// Sanitized illustrative excerpt - not production code
+async function checkIn(staff, { studentId, sessionId, requestId }) {
+  await requireStudioAccess(staff, sessionId);
 
-  return {
-    studio: filterPublicStudioFields(records.studio),
-    weeklySchedule: records.weeklySchedule.map(toPublicScheduleRow),
-    monthlyEvents: records.monthlyEvents.map((event) =>
-      localizePublicEvent(event, language)
-    ),
-    generatedAt: new Date().toISOString()
-  };
+  // The database function is idempotent: replaying the same
+  // requestId returns the original result instead of a duplicate.
+  const result = await db.rpc("record_check_in", {
+    student_id: studentId,
+    session_id: sessionId,
+    request_id: requestId,
+    actor_id: staff.id
+  });
+
+  return result.alreadyCheckedIn
+    ? { status: "already_checked_in", attendance: result.attendance }
+    : { status: "checked_in", attendance: result.attendance };
 }`
   },
   {
@@ -818,7 +834,7 @@ function nav(prefix, active) {
   return `<header class="site-header" data-site-header>
     <nav class="nav shell" aria-label="Primary navigation">
       <a class="brand" href="${prefix}index.html" aria-label="Ali Aslam home">
-        <span class="brand-copy"><strong>Ali Aslam</strong><small>Media Operations Systems</small></span>
+        <span class="brand-copy"><strong>Ali Aslam</strong><small>Production Workflow Systems</small></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
         <span class="sr-only">Toggle navigation</span>
@@ -915,9 +931,9 @@ function projectStaticPreview(project, prefix = "", compact = false) {
     </span>`;
   }
 
-  if (project.demo === "calendar") {
-    return `<span class="project-visual project-visual-image project-visual-calendar-image project-preview${modifier}">
-      <img src="${prefix}assets/images/ktaekwondo-calendar-dashboard.png" alt="Sanitized Softr-style calendar operations dashboard and public preview">
+  if (project.demo === "ktkdone") {
+    return `<span class="project-visual project-visual-image project-visual-ktkd-image project-preview${modifier}">
+      <img src="${prefix}assets/images/ktkd-one-preview.svg" alt="Fictional K-TKD One check-in list beside a sample student ID card">
     </span>`;
   }
 
@@ -1142,16 +1158,20 @@ function evidenceGallery(project) {
     </div>`;
   }
 
-  if (project.demo === "calendar") {
+  if (project.demo === "ktkdone") {
     return `<div class="evidence-gallery evidence-calendar">
       <figure class="evidence-wide evidence-calendar-shot">
-        <img src="../../assets/images/ktaekwondo-calendar-dashboard.png" alt="Sanitized calendar operations dashboard with Airtable sync state and public preview">
-        <figcaption>Sanitized dashboard view showing the operator workflow, source status and public calendar output.</figcaption>
+        <img src="../../assets/images/ktkd-one-preview.svg" alt="Fictional K-TKD One check-in list and student ID card illustration">
+        <figcaption>Fictional illustration of the two things studios touch most: front-desk check-in and a reprintable ID card whose QR never changes.</figcaption>
       </figure>
       <figure class="evidence-terminal evidence-calendar-flow">
-        <div class="evidence-window-head"><span>Publishing path</span><strong>Reviewable</strong></div>
-        <ol class="calendar-evidence-flow"><li><b>Softr</b><span>Studio admin edits a schedule or event.</span></li><li><b>Airtable</b><span>Record state and publishing status stay visible.</span></li><li><b>Public widget</b><span>Approved fields render on the website.</span></li></ol>
-        <figcaption>Each handoff has a visible state before public presentation.</figcaption>
+        <div class="evidence-window-head"><span>Release path</span><strong>Reversible</strong></div>
+        <ol class="calendar-evidence-flow"><li><b>Branch</b><span>Each change starts from the main line on a short-lived branch.</span></li><li><b>Protected preview</b><span>Built against a separate test database and checked at phone and desktop widths.</span></li><li><b>Owner says deploy</b><span>A release guard records the current live version, then uploads.</span></li><li><b>Rollback</b><span>One action restores the previous version; saved records stay intact.</span></li></ol>
+        <figcaption>Every live change has a recorded way back.</figcaption>
+      </figure>
+      <figure class="evidence-wide evidence-calendar-history">
+        <img src="../../assets/images/ktaekwondo-calendar-dashboard.png" alt="Earlier sanitized calendar operations dashboard with an Airtable sync state">
+        <figcaption>Where it started (early 2026): a calendar publishing workspace backed by Airtable and Softr. Schedules and events later moved into K-TKD One on Postgres, keeping the same public widget addresses.</figcaption>
       </figure>
     </div>`;
   }
@@ -1167,7 +1187,7 @@ function projectDemo(project) {
   if (project.demo === "reconciliation") return reconciliationDemo();
   if (project.demo === "video") return videoDemo();
   if (project.demo === "oped") return opedDemo();
-  if (project.demo === "calendar") return calendarDemo();
+  if (project.demo === "ktkdone") return ktkdOneDemo();
   if (project.demo === "keyframes") return keyframesDemo();
   return "";
 }
@@ -1310,69 +1330,88 @@ function opedDemo() {
   </section>`;
 }
 
-function calendarDemo() {
-  return `<section class="demo-panel calendar-demo" data-calendar-demo aria-label="K-Taekwondo calendar operations platform demo">
+function ktkdOneDemo() {
+  return `<section class="demo-panel calendar-demo ktkd-demo" data-ktkd-demo aria-label="K-TKD One fictional front-desk demo">
     <div class="demo-panel-header">
       <div>
-        <p class="demo-kicker">Sanitized Softr + Airtable reconstruction</p>
-        <h2>Calendar operations workspace</h2>
+        <p class="demo-kicker">Fictional reconstruction</p>
+        <h2>Studio operations workspace</h2>
       </div>
-      <a class="button button-primary" href="https://www.k-taekwondo.com/test" target="_blank" rel="noopener noreferrer">Open live test page</a>
+      <a class="button button-primary" href="https://www.k-taekwondo.com/test" target="_blank" rel="noopener noreferrer">Public schedule widget</a>
     </div>
-    <p class="demo-values-note">Fictional demonstration values. No private records, credentials or contact details are shown.</p>
-    <div class="calendar-dashboard" data-calendar-dashboard>
+    <p class="demo-values-note">Fictional demonstration values. No real students, families, payments, credentials or private configuration are shown.</p>
+    <div class="calendar-dashboard">
       <div class="calendar-dashboard-toolbar">
         <div>
-          <span class="calendar-console-label">Softr / studio operations</span>
-          <strong>Schedule workspace</strong>
+          <span class="calendar-console-label">K-TKD One / staff workspace</span>
+          <strong data-ktkd-i18n="title">Front desk</strong>
         </div>
         <div class="calendar-toolbar-controls">
-          <label>Studio<select data-calendar-studio aria-label="Choose demo studio"><option>Chatsworth</option><option>Glendale</option><option>Pasadena</option></select></label>
-          <button class="button button-secondary" type="button" data-calendar-sync>Sync Airtable</button>
+          <label><span data-ktkd-i18n="language">Language</span><select data-ktkd-lang aria-label="Choose demo language"><option value="en">English</option><option value="ko">한국어</option><option value="es">Español</option></select></label>
+          <label><span data-ktkd-i18n="studio">Studio</span><select data-ktkd-studio aria-label="Choose demo studio"><option>Pasadena</option><option>Glendale</option><option>Chatsworth</option></select></label>
         </div>
       </div>
-      <div class="calendar-summary-grid" aria-label="Calendar workspace summary">
-        <div><span>Published</span><strong>28</strong><small>public records</small></div>
-        <div><span>Needs review</span><strong>03</strong><small>operator queue</small></div>
-        <div><span>Next sync</span><strong>18 min</strong><small>scheduled refresh</small></div>
-        <div><span>Source</span><strong>Airtable</strong><small data-calendar-sync-state>last sync 2 min ago</small></div>
+      <div class="calendar-summary-grid" aria-label="Demo studio summary">
+        <div><span data-ktkd-i18n="checkedInToday">Checked in today</span><strong data-ktkd-count>1</strong><small data-ktkd-i18n="uniqueStudents">unique students</small></div>
+        <div><span data-ktkd-i18n="classesToday">Classes today</span><strong>6</strong><small data-ktkd-i18n="capacity">20 per class, trials included</small></div>
+        <div><span data-ktkd-i18n="idsToPrint">IDs to print</span><strong data-ktkd-print>0</strong><small data-ktkd-i18n="afterPromotion">after rank changes</small></div>
+        <div><span data-ktkd-i18n="nextTest">Next belt test</span><strong>Dec 18</strong><small data-ktkd-i18n="fictional">fictional date</small></div>
       </div>
       <div class="calendar-dashboard-grid">
-        <section class="calendar-operator-panel" aria-labelledby="calendar-operator-title">
-          <div class="calendar-panel-heading"><div><span class="calendar-panel-kicker">Operator view</span><h3 id="calendar-operator-title">Upcoming schedule</h3></div><span class="calendar-state" data-calendar-status aria-live="polite">Ready for review</span></div>
-          <div class="calendar-view-tabs" role="tablist" aria-label="Calendar views">
-            <button type="button" role="tab" aria-selected="true" class="is-active" data-calendar-view="today">Today</button>
-            <button type="button" role="tab" aria-selected="false" data-calendar-view="week">Week</button>
-            <button type="button" role="tab" aria-selected="false" data-calendar-view="month">Month</button>
+        <section class="calendar-operator-panel" aria-labelledby="ktkd-operator-title">
+          <div class="calendar-panel-heading"><div><span class="calendar-panel-kicker" data-ktkd-i18n="staffView">Staff view</span><h3 id="ktkd-operator-title" data-ktkd-i18n="today">Today</h3></div><span class="calendar-state" data-ktkd-status aria-live="polite">Ready</span></div>
+          <div class="calendar-view-tabs" role="tablist" aria-label="Workspace views">
+            <button type="button" role="tab" aria-selected="true" class="is-active" data-ktkd-view="checkin" data-ktkd-i18n="tabCheckin">Check in</button>
+            <button type="button" role="tab" aria-selected="false" data-ktkd-view="id" data-ktkd-i18n="tabId">ID card</button>
+            <button type="button" role="tab" aria-selected="false" data-ktkd-view="testing" data-ktkd-i18n="tabTesting">Belt test</button>
           </div>
-          <div class="calendar-view-panel is-active" data-calendar-view-panel="today">
-            <div class="calendar-date-row"><strong>Thursday, July 16</strong><span>4 items</span></div>
-            <div class="calendar-event-list">
-              <article class="calendar-event-row" data-calendar-event="class"><time>4:00 PM</time><div><strong>Trial class</strong><span>Yellow belt group / regular class</span></div><b class="calendar-chip is-published">Published</b><button type="button" class="calendar-edit" data-calendar-edit>Edit</button></article>
-              <article class="calendar-event-row" data-calendar-event="class"><time>5:00 PM</time><div><strong>Purple to black</strong><span>Intermediate group / regular class</span></div><b class="calendar-chip is-published">Published</b><button type="button" class="calendar-edit" data-calendar-edit>Edit</button></article>
-              <article class="calendar-event-row is-review-row" data-calendar-event="event"><time>7:00 PM</time><div><strong>Instructor check-in</strong><span>Internal event / draft announcement</span></div><b class="calendar-chip is-review">Needs review</b><button type="button" class="calendar-edit" data-calendar-edit>Edit</button></article>
+          <div class="calendar-view-panel is-active" data-ktkd-panel="checkin">
+            <div class="calendar-date-row"><strong data-ktkd-class>6:00 PM · Intermediate</strong><span data-ktkd-i18n="searchHint">Search or scan</span></div>
+            <div class="calendar-event-list" data-ktkd-roster></div>
+          </div>
+          <div class="calendar-view-panel" data-ktkd-panel="id" hidden>
+            <div class="ktkd-id-layout">
+              <div class="ktkd-id-card" data-ktkd-card>
+                <span class="ktkd-id-rail" aria-hidden="true">알렉스 김</span>
+                <div class="ktkd-id-body">
+                  <span class="ktkd-id-photo" aria-hidden="true"></span>
+                  <strong>Alex Kim</strong>
+                  <span class="ktkd-id-number">P-0142</span>
+                  <span class="ktkd-id-belt" data-ktkd-belt-bar></span>
+                  <span class="ktkd-id-rank" data-ktkd-belt-name>Yellow belt</span>
+                  <span class="ktkd-id-qr" data-ktkd-qr role="img" aria-label="Fictional QR pattern that stays the same on every reprint"></span>
+                </div>
+              </div>
+              <div class="ktkd-id-controls">
+                <p data-ktkd-i18n="idExplain">The QR identifies the student, not the card. Rank, photo, design and dates can change and be reprinted without replacing it.</p>
+                <dl><div><dt data-ktkd-i18n="qrToken">QR credential</dt><dd><code>KQ-7F3A-91C2</code></dd></div><div><dt data-ktkd-i18n="reprints">Reprints</dt><dd data-ktkd-reprints>0</dd></div></dl>
+                <button class="button button-secondary" type="button" data-ktkd-promote data-ktkd-i18n="promote">Promote and reprint</button>
+              </div>
             </div>
           </div>
-          <div class="calendar-view-panel" data-calendar-view-panel="week" hidden>
-            <div class="calendar-week-grid"><div><b>Mon</b><span>4 classes</span><em>1 review</em></div><div><b>Tue</b><span>4 classes</span><em>Published</em></div><div><b>Wed</b><span>3 classes</span><em>Published</em></div><div><b>Thu</b><span>4 classes</span><em>Published</em></div><div><b>Fri</b><span>4 classes</span><em>Published</em></div></div>
-            <p class="calendar-panel-note">Weekly schedule is assembled from recurring class records and studio-specific overrides.</p>
-          </div>
-          <div class="calendar-view-panel" data-calendar-view-panel="month" hidden>
-            <div class="calendar-month-grid" aria-label="Fictional July 2026 monthly calendar"><span class="calendar-month-day is-muted">28</span><span class="calendar-month-day is-muted">29</span><span class="calendar-month-day is-muted">30</span><span class="calendar-month-day">1</span><span class="calendar-month-day">2</span><span class="calendar-month-day">3</span><span class="calendar-month-day">4</span><span class="calendar-month-day">5</span><span class="calendar-month-day">6</span><span class="calendar-month-day">7</span><span class="calendar-month-day">8</span><span class="calendar-month-day">9</span><span class="calendar-month-day">10</span><span class="calendar-month-day">11</span><span class="calendar-month-day">12</span><span class="calendar-month-day">13</span><span class="calendar-month-day">14</span><span class="calendar-month-day is-today">15<em>Closure</em></span><span class="calendar-month-day">16<em>Classes</em></span><span class="calendar-month-day">17</span><span class="calendar-month-day is-event">18<em>Belt test</em></span><span class="calendar-month-day">19</span><span class="calendar-month-day">20</span><span class="calendar-month-day">21</span><span class="calendar-month-day">22</span><span class="calendar-month-day">23</span><span class="calendar-month-day">24</span><span class="calendar-month-day">25</span><span class="calendar-month-day">26</span><span class="calendar-month-day">27</span><span class="calendar-month-day">28</span><span class="calendar-month-day">29</span><span class="calendar-month-day">30</span><span class="calendar-month-day">31</span></div>
+          <div class="calendar-view-panel" data-ktkd-panel="testing" hidden>
+            <div class="calendar-date-row"><strong data-ktkd-i18n="testDay">Saturday test · color belts</strong><button type="button" class="calendar-edit" data-ktkd-pass-all data-ktkd-i18n="passAll">Pass all</button></div>
+            <div class="calendar-event-list" data-ktkd-testers></div>
+            <button class="button button-primary ktkd-approve" type="button" data-ktkd-approve disabled data-ktkd-i18n="approve">Approve and print certificates + IDs</button>
           </div>
         </section>
-        <aside class="calendar-public-panel" aria-labelledby="calendar-public-title">
-          <div class="calendar-panel-heading"><div><span class="calendar-panel-kicker">Public preview</span><h3 id="calendar-public-title">What visitors see</h3></div><span class="calendar-live-dot">Live fields</span></div>
-          <div class="public-preview-card"><div class="public-preview-heading"><strong>Chatsworth</strong><span>Today’s schedule</span></div><div class="public-class"><time>4:00</time><strong>Trial - Yellow belt</strong></div><div class="public-class"><time>5:00</time><strong>Purple - Black</strong></div><div class="public-class"><time>7:00</time><strong>Adult class</strong></div></div>
-          <div class="public-event-list"><div><span>July 18</span><strong>Belt test</strong><small>Published event</small></div><div><span>July 27</span><strong>Nunchuck class</strong><small>Published event</small></div></div>
+        <aside class="calendar-public-panel" aria-labelledby="ktkd-kiosk-title">
+          <div class="calendar-panel-heading"><div><span class="calendar-panel-kicker" data-ktkd-i18n="kioskKicker">Kiosk view</span><h3 id="ktkd-kiosk-title" data-ktkd-i18n="kioskTitle">What the front desk shows</h3></div><span class="calendar-live-dot" data-ktkd-i18n="minimal">Minimal data</span></div>
+          <div class="ktkd-kiosk" data-ktkd-kiosk>
+            <span class="ktkd-kiosk-initials" data-ktkd-kiosk-initials>AK</span>
+            <strong data-ktkd-kiosk-name>Alex K.</strong>
+            <span data-ktkd-kiosk-message>Welcome! You're checked in.</span>
+          </div>
+          <button class="button button-secondary ktkd-rescan" type="button" data-ktkd-rescan data-ktkd-i18n="rescan">Scan the same card again</button>
+          <p class="calendar-panel-note" data-ktkd-i18n="kioskNote">The kiosk never receives contact details, fees or admin data.</p>
         </aside>
       </div>
       <div class="calendar-dashboard-footer">
-        <div><span class="calendar-panel-kicker">Airtable change log</span><strong data-calendar-log>Public payload ready for review</strong></div>
-        <ol><li><b>01</b>Record edited</li><li><b>02</b>Review state checked</li><li><b>03</b>Public fields refreshed</li></ol>
+        <div><span class="calendar-panel-kicker" data-ktkd-i18n="auditLog">Audit log</span><strong data-ktkd-log aria-live="polite">Alex Kim checked in · request saved once</strong></div>
+        <ol><li><b>01</b><span data-ktkd-i18n="step1">Request ID created</span></li><li><b>02</b><span data-ktkd-i18n="step2">Studio permission checked</span></li><li><b>03</b><span data-ktkd-i18n="step3">Saved once, with Undo</span></li></ol>
       </div>
     </div>
-    <div class="calendar-architecture-strip" aria-label="Calendar system flow"><span><b>01</b>Softr dashboard</span><i>→</i><span><b>02</b>Airtable source</span><i>→</i><span><b>03</b>Worker/API fields</span><i>→</i><span><b>04</b>Public calendar</span></div>
+    <div class="calendar-architecture-strip" aria-label="K-TKD One system flow"><span><b>01</b>Staff app</span><i>→</i><span><b>02</b>Worker API</span><i>→</i><span><b>03</b>Postgres functions + RLS</span><i>→</i><span><b>04</b>Kiosk, PDFs and public widgets</span></div>
   </section>`;
 }
 
@@ -1414,7 +1453,7 @@ function productionLens(project) {
     reconciliation: "Track deliverables across systems and route ambiguous matches to course correction instead of silent updates.",
     video: "Organize review materials, time ranges and technical findings so creative and production stakeholders can act on them.",
     oped: "Introduce an experimental media-analysis workflow without presenting candidate outputs as final approvals.",
-    calendar: "Maintain a shared schedule source of truth with clear permissions, publishing states and delivery paths.",
+    ktkdone: "Release in small, reversible steps at the owner's pace, with a recorded rollback and nothing published, printed or sent without a person confirming it.",
     keyframes: "Gather feedback on an emerging AI-assisted workflow and keep artist selection central to the final instructional output."
   };
 
@@ -1565,6 +1604,23 @@ function renderProjectPage(project) {
     prefix: "../../",
     body
   });
+}
+
+function movedPage(title, target) {
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moved to ${escapeHtml(title)} | Ali Aslam</title>
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="${target}">
+    <meta http-equiv="refresh" content="0; url=${target}">
+  </head>
+  <body>
+    <p>This case study has moved: <a href="${target}">${escapeHtml(title)}</a>.</p>
+  </body>
+</html>`;
 }
 
 function homePage() {
@@ -1956,6 +2012,41 @@ td { color: #273638; }
 .calendar-evidence-flow b, .calendar-evidence-flow span { display: block; }
 .calendar-evidence-flow b { color: #e9a375; font-family: var(--mono); font-size: 0.68rem; }
 .calendar-evidence-flow span { margin-top: 0.2rem; color: #dbe4e0; }
+.evidence-calendar-history { grid-column: 1 / -1; }
+.evidence-calendar-history img { width: 100%; background: #edf2ef; }
+.project-visual-ktkd-image img { object-position: center; background: #0b1e36; }
+.ktkd-demo .calendar-event-row { grid-template-columns: 64px minmax(0, 1fr) auto auto; }
+.ktkd-demo .calendar-event-row time { overflow-wrap: anywhere; }
+.ktkd-demo .calendar-event-row.is-trial-row { border-left-color: #1f5fbf; }
+.ktkd-demo .calendar-edit { min-height: 32px; padding: 0.3rem 0.55rem; border: 1px solid #d6ddd9; border-radius: 4px; background: #ffffff; }
+.ktkd-pass { display: inline-flex; align-items: center; min-width: 32px; min-height: 32px; justify-content: center; }
+.ktkd-pass input { width: 18px; height: 18px; accent-color: #253e38; }
+.ktkd-approve { width: 100%; margin-top: 0.75rem; }
+.ktkd-approve:disabled { opacity: 0.45; cursor: not-allowed; }
+.ktkd-id-layout { display: grid; grid-template-columns: minmax(170px, 210px) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.ktkd-id-card { display: grid; grid-template-columns: 34px minmax(0, 1fr); aspect-ratio: 2.69 / 3.75; overflow: hidden; border: 1px solid #cfd8d3; border-radius: 10px; background: #ffffff; box-shadow: 0 10px 22px rgba(11, 30, 54, 0.16); }
+.ktkd-id-rail { display: flex; align-items: center; justify-content: center; background: #0b1e36; color: #ffffff; font-size: 0.86rem; font-weight: 800; letter-spacing: 0.3em; writing-mode: vertical-rl; }
+.ktkd-id-body { display: grid; align-content: start; gap: 0.3rem; padding: 0.7rem; color: #0b1e36; }
+.ktkd-id-photo { display: block; width: 62%; aspect-ratio: 3 / 4; border-radius: 6px; background: radial-gradient(circle at 50% 38%, #b8c4d3 0 22%, transparent 23%), radial-gradient(ellipse at 50% 100%, #b8c4d3 0 42%, transparent 43%), #dfe6ef; }
+.ktkd-id-body strong { font-size: 0.95rem; }
+.ktkd-id-number, .ktkd-id-rank { color: #5b6b80; font-family: var(--mono); font-size: 0.66rem; }
+.ktkd-id-belt { display: block; height: 10px; border: 1px solid rgba(11, 30, 54, 0.3); border-radius: 2px; transition: background 0.3s ease; }
+.ktkd-id-qr { display: grid; grid-template-columns: repeat(9, 1fr); width: 54px; aspect-ratio: 1; justify-self: end; padding: 3px; border: 1px solid #0b1e36; background: #ffffff; }
+.ktkd-id-qr i { display: block; }
+.ktkd-id-qr i.is-on { background: #0b1e36; }
+.ktkd-id-controls { display: grid; gap: 0.75rem; }
+.ktkd-id-controls p { margin: 0; color: #4f5d58 !important; font-size: 0.8rem; }
+.ktkd-id-controls dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; }
+.ktkd-id-controls dl div { padding: 0.55rem; border: 1px solid #dce4df; border-radius: 4px; background: #f7faf8; }
+.ktkd-id-controls dt { color: #65716d; font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; }
+.ktkd-id-controls dd { margin: 0.2rem 0 0; color: #17201e; font-size: 0.82rem; font-weight: 800; }
+.ktkd-kiosk { display: grid; justify-items: center; gap: 0.35rem; margin: 0.85rem; padding: 1.4rem 1rem; border-radius: 8px; background: #0b1e36; color: #ffffff; text-align: center; }
+.ktkd-kiosk-initials { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #f4c542; color: #0b1e36; font-size: 1.3rem; font-weight: 850; }
+.ktkd-kiosk strong { font-size: 1.25rem; }
+.ktkd-kiosk span:last-child { color: #c9d7e8; font-size: 0.82rem; }
+.ktkd-rescan { width: calc(100% - 1.7rem); margin: 0 0.85rem; }
+.ktkd-demo .calendar-public-panel .calendar-panel-note { padding: 0 0.95rem 0.95rem; }
+.ktkd-demo .calendar-dashboard-footer li span { color: #4f5d58; }
 .flow-diagram { display: grid; gap: 0.7rem; }
 .flow-diagram:not(.compact) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .flow-node { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 0.85rem; font-weight: 800; min-width: 0; }
@@ -2377,6 +2468,10 @@ td { color: #273638; }
   .calendar-event-row { grid-template-columns: 56px minmax(0, 1fr) auto; }
   .calendar-event-row .calendar-edit { grid-column: 2; justify-self: start; padding: 0; }
   .calendar-week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ktkd-id-layout { grid-template-columns: 1fr; }
+  .ktkd-id-card { width: min(220px, 100%); }
+  .ktkd-demo .calendar-event-row { grid-template-columns: 56px minmax(0, 1fr) auto; }
+  .ktkd-demo .calendar-event-row > button, .ktkd-demo .calendar-event-row > .ktkd-pass { grid-column: 2 / -1; justify-self: start; }
   .footer-main, .footer-bottom { flex-direction: column; }
   .flow-diagram:not(.compact) { grid-template-columns: 1fr; }
   .oms-stage { grid-template-columns: 1fr; }
@@ -2585,78 +2680,211 @@ document.querySelectorAll("[data-oped-demo]").forEach((root) => {
   });
 });
 
-function setupCalendarDemo(root) {
-  const studio = root.querySelector("[data-calendar-studio]");
-  const syncButton = root.querySelector("[data-calendar-sync]");
-  const status = root.querySelector("[data-calendar-status]");
-  const syncState = root.querySelector("[data-calendar-sync-state]");
-  const log = root.querySelector("[data-calendar-log]");
-  const viewButtons = Array.from(root.querySelectorAll("[data-calendar-view]"));
-  const panels = Array.from(root.querySelectorAll("[data-calendar-view-panel]"));
+function setupKtkdDemo(root) {
+  var copy = {
+    en: { title: "Front desk", language: "Language", studio: "Studio", checkedInToday: "Checked in today", uniqueStudents: "unique students", classesToday: "Classes today", capacity: "20 per class, trials included", idsToPrint: "IDs to print", afterPromotion: "after rank changes", nextTest: "Next belt test", fictional: "fictional date", staffView: "Staff view", today: "Today", tabCheckin: "Check in", tabId: "ID card", tabTesting: "Belt test", searchHint: "Search or scan", idExplain: "The QR identifies the student, not the card. Rank, photo, design and dates can change and be reprinted without replacing it.", qrToken: "QR credential", reprints: "Reprints", promote: "Promote and reprint", testDay: "Saturday test · color belts", passAll: "Pass all", approve: "Approve and print certificates + IDs", kioskKicker: "Kiosk view", kioskTitle: "What the front desk shows", minimal: "Minimal data", rescan: "Scan the same card again", kioskNote: "The kiosk never receives contact details, fees or admin data.", auditLog: "Audit log", step1: "Request ID created", step2: "Studio permission checked", step3: "Saved once, with Undo", checkIn: "Check in", undo: "Undo", checkedIn: "Checked in", notYet: "Not yet", trial: "Trial", welcome: "Welcome! You're checked in.", already: "Already checked in. Nothing duplicated.", pass: "Pass", approved: "Approved", ready: "Ready", belts: ["White belt", "Yellow belt", "Orange belt", "Purple belt", "Green belt", "Blue belt", "Brown belt", "Red belt", "Black belt"] },
+    ko: { title: "프런트 데스크", language: "언어", studio: "도장", checkedInToday: "오늘 출석", uniqueStudents: "명", classesToday: "오늘 수업", capacity: "수업당 20명, 체험 포함", idsToPrint: "인쇄할 회원증", afterPromotion: "승급 후", nextTest: "다음 승급 심사", fictional: "가상 날짜", staffView: "직원 화면", today: "오늘", tabCheckin: "출석", tabId: "회원증", tabTesting: "승급 심사", searchHint: "검색 또는 스캔", idExplain: "QR 코드는 카드가 아니라 학생을 나타냅니다. 띠, 사진, 디자인, 날짜가 바뀌어도 같은 QR로 다시 인쇄합니다.", qrToken: "QR 인증", reprints: "재인쇄", promote: "승급 후 재인쇄", testDay: "토요일 심사 · 컬러 띠", passAll: "전체 합격", approve: "승인 후 상장 + 회원증 인쇄", kioskKicker: "키오스크 화면", kioskTitle: "프런트에 보이는 내용", minimal: "최소 정보", rescan: "같은 카드 다시 스캔", kioskNote: "키오스크는 연락처, 수강료, 관리자 정보를 받지 않습니다.", auditLog: "기록", step1: "요청 ID 생성", step2: "도장 권한 확인", step3: "한 번만 저장, 취소 가능", checkIn: "출석 체크", undo: "취소", checkedIn: "출석 완료", notYet: "미출석", trial: "체험", welcome: "환영합니다! 출석되었습니다.", already: "이미 출석했습니다. 중복 저장 없음.", pass: "합격", approved: "승인됨", ready: "준비됨", belts: ["흰띠", "노란띠", "주황띠", "보라띠", "초록띠", "파란띠", "밤띠", "빨간띠", "검은띠"] },
+    es: { title: "Recepción", language: "Idioma", studio: "Escuela", checkedInToday: "Asistencia hoy", uniqueStudents: "estudiantes", classesToday: "Clases hoy", capacity: "20 por clase, pruebas incluidas", idsToPrint: "Credenciales por imprimir", afterPromotion: "tras cambio de cinturón", nextTest: "Próximo examen", fictional: "fecha ficticia", staffView: "Vista del personal", today: "Hoy", tabCheckin: "Asistencia", tabId: "Credencial", tabTesting: "Examen de cinturón", searchHint: "Buscar o escanear", idExplain: "El QR identifica al estudiante, no a la tarjeta. El cinturón, la foto, el diseño y las fechas pueden cambiar y reimprimirse sin reemplazarlo.", qrToken: "Credencial QR", reprints: "Reimpresiones", promote: "Promover y reimprimir", testDay: "Examen del sábado · cinturones de color", passAll: "Aprobar todos", approve: "Aprobar e imprimir certificados + credenciales", kioskKicker: "Vista del quiosco", kioskTitle: "Lo que muestra la recepción", minimal: "Datos mínimos", rescan: "Escanear la misma tarjeta", kioskNote: "El quiosco nunca recibe contactos, cuotas ni datos administrativos.", auditLog: "Registro", step1: "ID de solicitud creado", step2: "Permiso de escuela verificado", step3: "Guardado una vez, con Deshacer", checkIn: "Registrar", undo: "Deshacer", checkedIn: "Registrado", notYet: "Pendiente", trial: "Prueba", welcome: "¡Bienvenido! Ya estás registrado.", already: "Ya registrado. Nada duplicado.", pass: "Aprobado", approved: "Aprobado", ready: "Listo", belts: ["Cinturón blanco", "Cinturón amarillo", "Cinturón naranja", "Cinturón morado", "Cinturón verde", "Cinturón azul", "Cinturón café", "Cinturón rojo", "Cinturón negro"] }
+  };
+  var beltColors = ["#f4f4f4", "#f4c542", "#f08a24", "#7b4bb7", "#2e9d55", "#1f5fbf", "#7a4a26", "#c8102e", "#111111"];
+  var rosters = {
+    Pasadena: [{ name: "Alex Kim", number: "P-0142", belt: 1, checked: true }, { name: "Mina Lee", number: "P-0208", belt: 3 }, { name: "Chris Ortiz", number: "P-0311", belt: 5 }, { name: "Sam Park", number: "Trial", belt: 0, trial: true }],
+    Glendale: [{ name: "Jordan Reyes", number: "G-0087", belt: 5, checked: true }, { name: "Hana Cho", number: "G-0115", belt: 2 }, { name: "Leo Grant", number: "Trial", belt: 0, trial: true }],
+    Chatsworth: [{ name: "Ava Moreno", number: "C-0019", belt: 4, checked: true }, { name: "Daniel Han", number: "C-0042", belt: 6 }, { name: "Noah Singh", number: "C-0057", belt: 1 }]
+  };
+  var testers = [{ name: "Mina Lee", from: 3 }, { name: "Hana Cho", from: 2 }, { name: "Noah Singh", from: 1 }, { name: "Chris Ortiz", from: 5 }];
+  var lang = "en";
+  var studio = "Pasadena";
+  var cardBelt = 1;
+  var reprints = 0;
+  var toPrint = 0;
+  var lastChecked = rosters.Pasadena[0];
 
-  function setStatus(message) {
-    if (status) status.textContent = message;
+  var q = function (selector) { return root.querySelector(selector); };
+  var t = function (key) { return copy[lang][key]; };
+  var status = q("[data-ktkd-status]");
+  var log = q("[data-ktkd-log]");
+
+  function setStatus(message) { if (status) status.textContent = message; }
+  function setLog(message) { if (log) log.textContent = message; }
+  function initials(name) { return name.split(" ").map(function (part) { return part.charAt(0); }).join("").slice(0, 2); }
+  function shortName(name) { var parts = name.split(" "); return parts[0] + (parts[1] ? " " + parts[1].charAt(0) + "." : ""); }
+
+  function showKiosk(student, message) {
+    q("[data-ktkd-kiosk-initials]").textContent = initials(student.name);
+    q("[data-ktkd-kiosk-name]").textContent = shortName(student.name);
+    q("[data-ktkd-kiosk-message]").textContent = message;
   }
 
-  viewButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const view = button.getAttribute("data-calendar-view");
-      viewButtons.forEach((node) => {
-        const active = node === button;
+  function renderRoster() {
+    var list = q("[data-ktkd-roster]");
+    list.textContent = "";
+    rosters[studio].forEach(function (student) {
+      var row = document.createElement("article");
+      row.className = "calendar-event-row" + (student.trial ? " is-trial-row" : "");
+      var number = document.createElement("time");
+      number.textContent = student.number;
+      var info = document.createElement("div");
+      var name = document.createElement("strong");
+      name.textContent = student.name;
+      var belt = document.createElement("span");
+      belt.textContent = student.trial ? t("trial") : t("belts")[student.belt];
+      info.append(name, belt);
+      var chip = document.createElement("b");
+      chip.className = "calendar-chip " + (student.checked ? "is-published" : "is-review");
+      chip.textContent = student.checked ? t("checkedIn") : t("notYet");
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "calendar-edit";
+      button.textContent = student.checked ? t("undo") : t("checkIn");
+      button.addEventListener("click", function () {
+        student.checked = !student.checked;
+        if (student.checked) {
+          lastChecked = student;
+          showKiosk(student, t("welcome"));
+          setLog(student.name + " · " + t("checkedIn") + " · req-" + Math.random().toString(16).slice(2, 8));
+        } else {
+          setLog(student.name + " · " + t("undo") + " · audit entry kept");
+        }
+        setStatus(student.checked ? t("checkedIn") : t("undo"));
+        renderRoster();
+      });
+      row.append(number, info, chip, button);
+      list.append(row);
+    });
+    q("[data-ktkd-count]").textContent = String(rosters[studio].filter(function (student) { return student.checked; }).length);
+    q("[data-ktkd-class]").textContent = "6:00 PM · " + studio;
+  }
+
+  function renderCard() {
+    q("[data-ktkd-belt-bar]").style.background = beltColors[cardBelt];
+    q("[data-ktkd-belt-name]").textContent = t("belts")[cardBelt];
+    q("[data-ktkd-reprints]").textContent = String(reprints);
+    q("[data-ktkd-print]").textContent = String(toPrint);
+  }
+
+  function renderQr() {
+    var qr = q("[data-ktkd-qr]");
+    var seed = 0x7f3a91c2;
+    for (var i = 0; i < 81; i += 1) {
+      seed = (seed * 1103515245 + 12345) >>> 0;
+      var cell = document.createElement("i");
+      var row = Math.floor(i / 9);
+      var col = i % 9;
+      var finder = (row < 3 && col < 3) || (row < 3 && col > 5) || (row > 5 && col < 3);
+      if (finder ? !(row % 3 === 1 && col % 3 === 1) : (seed >>> 16) % 2 === 0) cell.className = "is-on";
+      qr.append(cell);
+    }
+  }
+
+  function renderTesters() {
+    var list = q("[data-ktkd-testers]");
+    list.textContent = "";
+    testers.forEach(function (tester) {
+      var row = document.createElement("article");
+      row.className = "calendar-event-row";
+      var mark = document.createElement("time");
+      mark.textContent = tester.approved ? "✓" : "";
+      var info = document.createElement("div");
+      var name = document.createElement("strong");
+      name.textContent = tester.name;
+      var belt = document.createElement("span");
+      belt.textContent = t("belts")[tester.from] + " → " + t("belts")[tester.from + 1];
+      info.append(name, belt);
+      var chip = document.createElement("b");
+      chip.className = "calendar-chip " + (tester.approved || tester.pass ? "is-published" : "is-review");
+      chip.textContent = tester.approved ? t("approved") : tester.pass ? t("pass") : t("notYet");
+      var label = document.createElement("label");
+      label.className = "ktkd-pass";
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = Boolean(tester.pass);
+      box.disabled = Boolean(tester.approved);
+      box.setAttribute("aria-label", t("pass") + ": " + tester.name);
+      box.addEventListener("change", function () { tester.pass = box.checked; renderTesters(); });
+      label.append(box);
+      row.append(mark, info, chip, label);
+      list.append(row);
+    });
+    q("[data-ktkd-approve]").disabled = !testers.some(function (tester) { return tester.pass && !tester.approved; });
+  }
+
+  function applyLanguage() {
+    root.querySelectorAll("[data-ktkd-i18n]").forEach(function (node) {
+      var value = t(node.getAttribute("data-ktkd-i18n"));
+      if (typeof value === "string") node.textContent = value;
+    });
+    q("[data-ktkd-kiosk-message]").textContent = t("welcome");
+    setStatus(t("ready"));
+    renderRoster();
+    renderCard();
+    renderTesters();
+  }
+
+  root.querySelectorAll("[data-ktkd-view]").forEach(function (button, index, all) {
+    button.addEventListener("click", function () {
+      var view = button.getAttribute("data-ktkd-view");
+      all.forEach(function (node) {
+        var active = node === button;
         node.classList.toggle("is-active", active);
         node.setAttribute("aria-selected", String(active));
       });
-      panels.forEach((panel) => {
-        const active = panel.getAttribute("data-calendar-view-panel") === view;
+      root.querySelectorAll("[data-ktkd-panel]").forEach(function (panel) {
+        var active = panel.getAttribute("data-ktkd-panel") === view;
         panel.hidden = !active;
         panel.classList.toggle("is-active", active);
       });
-      setStatus((view ? view.charAt(0).toUpperCase() + view.slice(1) : "Calendar") + " view loaded");
     });
   });
 
-  if (studio) {
-    studio.addEventListener("change", () => {
-      setStatus(studio.value + " workspace loaded");
-      if (log) log.textContent = "Studio filter changed; public payload remains scoped to approved fields";
-    });
-  }
-
-  if (syncButton) {
-    syncButton.addEventListener("click", () => {
-      syncButton.disabled = true;
-      syncButton.textContent = "Syncing...";
-      setStatus("Reading Airtable changes...");
-      if (log) log.textContent = "Airtable records read; checking publishing state";
-      window.setTimeout(() => {
-        syncButton.disabled = false;
-        syncButton.textContent = "Sync again";
-        if (syncState) syncState.textContent = "last sync just now";
-        if (log) log.textContent = "Public payload ready for review";
-        setStatus("Sync complete; review queue unchanged");
-      }, 700);
-    });
-  }
-
-  root.querySelectorAll("[data-calendar-edit]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const row = button.closest("[data-calendar-event]");
-      if (!row) return;
-      row.classList.add("is-review-row");
-      const chip = row.querySelector(".calendar-chip");
-      if (chip) {
-        chip.classList.remove("is-published");
-        chip.classList.add("is-review");
-        chip.textContent = "Needs review";
-      }
-      button.textContent = "Queued";
-      setStatus("Change queued for human review");
-      if (log) log.textContent = "Draft change captured; no public fields updated";
-    });
+  q("[data-ktkd-lang]").addEventListener("change", function (event) { lang = event.target.value; applyLanguage(); });
+  q("[data-ktkd-studio]").addEventListener("change", function (event) {
+    studio = event.target.value;
+    renderRoster();
+    setStatus(studio);
+    setLog(studio + " · studio scope applied on the server");
   });
+
+  q("[data-ktkd-rescan]").addEventListener("click", function () {
+    if (!lastChecked || !lastChecked.checked) {
+      setLog(t("notYet"));
+      return;
+    }
+    showKiosk(lastChecked, t("already"));
+    setLog(lastChecked.name + " · " + t("already"));
+  });
+
+  q("[data-ktkd-promote]").addEventListener("click", function () {
+    if (cardBelt < beltColors.length - 1) cardBelt += 1;
+    reprints += 1;
+    toPrint += 1;
+    renderCard();
+    setStatus(t("belts")[cardBelt]);
+    setLog("Alex Kim · " + t("belts")[cardBelt] + " · card reprinted · QR KQ-7F3A-91C2 unchanged");
+  });
+
+  q("[data-ktkd-pass-all]").addEventListener("click", function () {
+    testers.forEach(function (tester) { if (!tester.approved) tester.pass = true; });
+    renderTesters();
+  });
+
+  q("[data-ktkd-approve]").addEventListener("click", function () {
+    var count = 0;
+    testers.forEach(function (tester) {
+      if (tester.pass && !tester.approved) { tester.approved = true; count += 1; }
+    });
+    toPrint += count;
+    renderTesters();
+    renderCard();
+    setStatus(t("approved"));
+    setLog(t("approved") + ": " + count + " · ranks, certificates and ID print list updated together");
+  });
+
+  renderQr();
+  applyLanguage();
 }
 
-document.querySelectorAll("[data-calendar-demo]").forEach(setupCalendarDemo);`;
+document.querySelectorAll("[data-ktkd-demo]").forEach(setupKtkdDemo);`;
 
 const resumeText = `RESUME
 
@@ -2692,7 +2920,7 @@ Repository reference: <https://github.com/Ali1128/ali-aslam-portfolio>
 - Asset Status Reconciliation
 - VMAF Video Quality Check
 - Anime OP/ED Timecodes
-- K-Taekwondo Calendar
+- K-TKD One (multi-studio Taekwondo operations platform)
 - Instructional Keyframes
 
 ## File Structure
@@ -2709,7 +2937,7 @@ Repository reference: <https://github.com/Ali1128/ali-aslam-portfolio>
 │   ├── asset-reconciliation/
 │   ├── video-version-comparison/
 │   ├── op-ed-detection/
-│   ├── ktaekwondo-calendar/
+│   ├── ktkd-one/
 │   └── ktaekwondo-keyframes/
 ├── assets/
 │   ├── data/
@@ -2740,7 +2968,7 @@ The interactive demos are public reconstructions with fictional internal-tool da
 - Inventory demo data is embedded in \`script.js\` and mirrored in \`assets/data/demo-inventory.json\`.
 - Reconciliation fixture rows are mirrored in \`assets/data/reconciliation-fixtures.json\`.
 - Sanitized code examples are collected in \`assets/code/sanitized-excerpts.md\`.
-- K-Taekwondo uses authorized public project details and public calendar imagery only.
+- K-TKD One uses fictional students, numbers and values only, plus authorized public K-Taekwondo details and earlier public calendar imagery. No private hosts, project identifiers or records are included.
 
 ## Add Or Update A Project
 
@@ -2793,7 +3021,8 @@ This portfolio separates public evidence from private source material.
 - Fictional internal-tool titles, IDs, filenames and fixture data
 - Reconstructed HTML demos showing workflow behavior
 - Sanitized illustrative code excerpts
-- Authorized public K-Taekwondo branding, public page link and public calendar imagery
+- Authorized public K-Taekwondo details, public page link and public calendar imagery
+- Fictional K-TKD One students, ID numbers, QR patterns and audit values
 
 ## Private Material Excluded
 
@@ -2972,6 +3201,7 @@ const requiredCopies = [
   ["scripts/source-assets/images/vmaf-anime-comparison.png", "assets/images/vmaf-anime-comparison.png"],
   ["scripts/source-assets/images/ktaekwondo-calendar-august-2026.png", "assets/images/ktaekwondo-calendar-august-2026.png"],
   ["scripts/source-assets/images/ktaekwondo-calendar-dashboard.png", "assets/images/ktaekwondo-calendar-dashboard.png"],
+  ["scripts/source-assets/images/ktkd-one-preview.svg", "assets/images/ktkd-one-preview.svg"],
   ["scripts/source-assets/images/ktaekwondo-keyframe-01.jpg", "assets/images/ktaekwondo-keyframe-01.jpg"],
   ["scripts/source-assets/images/ktaekwondo-keyframe-02.jpg", "assets/images/ktaekwondo-keyframe-02.jpg"],
   ["scripts/source-assets/images/ktaekwondo-keyframe-03.jpg", "assets/images/ktaekwondo-keyframe-03.jpg"],
@@ -3001,6 +3231,7 @@ for (const project of publicProjects) {
   write(`projects/${project.slug}/index.html`, renderProjectPage(project));
 }
 write("projects/file-linking-search/index.html", mergedFileLinkingPage());
+write("projects/ktaekwondo-calendar/index.html", movedPage("K-TKD One", "../ktkd-one/index.html"));
 
 const brokenReferences = validateGeneratedReferences();
 
