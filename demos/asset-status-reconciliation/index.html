@@ -44,9 +44,9 @@
       border-bottom: 1px solid var(--line);
       background: white;
     }
-    .demo-title strong, .demo-title span { display: block; }
-    .demo-title strong { font-size: 0.9rem; }
-    .demo-title span { margin-top: 0.15rem; color: var(--muted); font-size: 0.69rem; }
+    .demo-title h1, .demo-title span { display: block; }
+    .demo-title h1 { margin: 0; font-size: 0.9rem; font-weight: 700; line-height: 1.3; }
+    .demo-title span { margin-top: 0.15rem; color: var(--muted); font-size: 0.75rem; }
     .run-controls { display: flex; gap: 0.5rem; }
     .control-button { min-height: 36px; padding: 0.45rem 0.8rem; border: 1px solid #b8c1bd; background: white; color: #334042; font-size: 0.71rem; font-weight: 750; cursor: pointer; }
     .control-button.primary { border-color: #0f766e; background: #0f766e; color: white; }
@@ -56,7 +56,7 @@
     .workflow-step { position: relative; min-width: 0; padding: 0.75rem 0.85rem; border-right: 1px solid var(--line); }
     .workflow-step:last-child { border-right: 0; }
     .workflow-step span, .workflow-step strong { display: block; }
-    .workflow-step span { color: #7b8580; font-size: 0.61rem; text-transform: uppercase; }
+    .workflow-step span { color: #7b8580; font-size: 0.68rem; text-transform: uppercase; }
     .workflow-step strong { margin-top: 0.22rem; color: #4d5854; font-size: 0.71rem; }
     .workflow-step.is-active { background: #dff0eb; }
     .workflow-step.is-active strong { color: #0a6d60; }
@@ -87,7 +87,7 @@
     .automation-card { border: 1px solid var(--dark-line); background: #171a1d; padding: 0.75rem; }
     .automation-card, .candidate-example, .tracker-row { transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
     .automation-card span, .automation-card strong, .automation-card small { display: block; }
-    .automation-card span { color: #8e9893; font-size: 0.61rem; font-weight: 800; text-transform: uppercase; }
+    .automation-card span { color: #8e9893; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
     .automation-card strong { margin-top: 0.25rem; color: white; font-size: 0.75rem; }
     .automation-card small { margin-top: 0.28rem; color: #8f9994; font-size: 0.64rem; }
     .automation-card.is-active { border-color: var(--orange); background: #2b211b; }
@@ -111,7 +111,7 @@
     .ingest-file strong, .ingest-file span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ingest-file strong { color: #e5e8e6; }
     .ingest-file span { margin-top: 0.16rem; color: #858d91; }
-    .asset-type { width: fit-content; padding: 0.25rem 0.45rem; background: #555a5e; color: white; font-size: 0.61rem; font-weight: 800; }
+    .asset-type { width: fit-content; padding: 0.25rem 0.45rem; background: #555a5e; color: white; font-size: 0.68rem; font-weight: 800; }
     .stage { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 850; text-transform: uppercase; }
     .stage::before { content: ""; width: 6px; height: 6px; background: currentColor; }
     .stage.done { color: var(--green); }
@@ -138,7 +138,7 @@
     .tracker-cell.center { justify-content: center; }
     .checkmark { color: var(--green); font-size: 1.2rem; font-weight: 900; }
     .pending-mark { color: #aeb5b1; }
-    .issue { padding: 0.25rem 0.42rem; background: #fff1cd; color: #8e6500; font-size: 0.61rem; font-weight: 800; }
+    .issue { padding: 0.25rem 0.42rem; background: #fff1cd; color: #8e6500; font-size: 0.68rem; font-weight: 800; }
     .updated-row { background: #f1fbf5; }
     .review-row { background: #fff9eb; }
     .selected-row { box-shadow: inset 3px 0 0 var(--orange); background: #fff5ed; }
@@ -147,7 +147,7 @@
     .security-step { position: relative; min-width: 0; padding: 0.8rem 1rem; border-right: 1px solid var(--line); }
     .security-step:last-child { border-right: 0; }
     .security-step span, .security-step strong { display: block; }
-    .security-step span { color: #76817c; font-size: 0.6rem; text-transform: uppercase; }
+    .security-step span { color: #76817c; font-size: 0.68rem; text-transform: uppercase; }
     .security-step strong { margin-top: 0.2rem; color: #263331; font-size: 0.69rem; }
 
     .privacy-note { margin: 0; padding: 0.65rem 1rem; border-top: 1px solid var(--line); background: white; color: #79837e; font-size: 0.67rem; text-align: center; }
@@ -190,7 +190,7 @@
   <div class="demo-shell">
     <header class="demo-bar">
       <div class="demo-title">
-        <strong>Ingest Status Reconciliation</strong>
+        <h1>Ingest Status Reconciliation</h1>
         <span>Authenticated browser read + scoped tracker update. Fictional demonstration values.</span>
       </div>
       <div class="run-controls">

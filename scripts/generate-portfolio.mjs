@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const GENERATED_HTML = new Set();
+const SITE_URL = "https://ali1128.github.io/ali-aslam-portfolio/";
 
 const contact = {
   github: "https://github.com/Ali1128/ali-aslam-portfolio",
@@ -561,14 +562,15 @@ function scoreCandidateRange(range, signals) {
     period: "Client operations platform - 2026 to present",
     users: "Studio owners and masters, instructors, front-desk staff, families and HQ",
     scale: "Built for an 11-studio network; three studios in the current live rollout",
-    technologies: ["JavaScript (ES modules)", "Cloudflare Pages", "Cloudflare Workers", "TypeScript", "Supabase Postgres", "Row-level security", "pdf-lib", "Squarespace widgets"],
+    technologies: ["JavaScript (ES modules)", "Cloudflare Workers", "Supabase Postgres", "Airtable + Softr (first version)", "Cloudflare Pages", "TypeScript", "Row-level security", "pdf-lib", "Gmail API", "Twilio + LLM receptionist", "Squarespace widgets"],
     output: "One phone-first staff app for check-in, students, ID cards, belt testing, enrollment, schedules and recorded payments",
     type: "Live operations platform",
-    purpose: "Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios.",
+    purpose: "Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios. It began on Airtable and Softr; as the system expanded, Supabase was brought in as the database underneath it.",
     result: "One app for the studio day, with permissions and safe saves enforced on the server.",
     visual: "Fictional front-desk workspace showing check-in, a stable-QR student ID and belt testing",
     demo: "ktkdone",
     problem: [
+      "The first version solved one problem well: an Airtable base and Softr portals that let staff edit class schedules and events, published to each studio's website. Once the studios also needed students, attendance, ID cards, belt tests and recorded money across several locations, that setup could not enforce per-studio permissions or safe, audited saves.",
       "Each studio ran its day across paper sign-in, spreadsheets, Google Forms, separate ID templates and a calendar tool, so the same student existed in several places that drifted apart.",
       "Many studio owners are older, phone-only and more comfortable in Korean than English, so generic studio software and dense admin screens did not fit how they work.",
       "Studios share some students and staff (for example two neighboring locations), but each studio still owns its own records, settings, prices and permissions."
@@ -586,6 +588,7 @@ function scoreCandidateRange(range, signals) {
       "Parents completing trial, enrollment and renewal forms reached from each studio's website."
     ],
     approach: [
+      "Started fast with Airtable as the data store and Softr for staff portals, then, as the system expanded beyond schedules, brought in Supabase Postgres and moved one area at a time while keeping Airtable as a fallback and the public website widgets at the same addresses.",
       "Kept a dependency-light vanilla JavaScript front end on Cloudflare Pages so pages load fast on older phones and every screen can be released and rolled back on its own.",
       "Put every read and write behind a Cloudflare Worker API that verifies the signed-in staff member and their studio assignments before touching data.",
       "Stored data in Supabase Postgres with deny-by-default row-level security; business actions run as audited database functions that only the Worker can call.",
@@ -635,6 +638,37 @@ function scoreCandidateRange(range, signals) {
       "Roll the validated setup out to the remaining studios with their own data and checks.",
       "Expand the guided setup flow so a new studio can configure itself without HQ help.",
       "Continue physical device and printer acceptance at each front desk."
+    ],
+    timeline: [
+      { period: "Phase 1 · early 2026", title: "Airtable + Softr", copy: "A class and event calendar. Airtable held the schedule, Softr portals gave staff a simple place to edit it, and a small Cloudflare Worker published it to each studio's Squarespace site in English and Spanish." },
+      { period: "Phase 2", title: "The system expands", copy: "Owners wanted students, attendance, ID cards, belt tests and recorded payments in the same place, for several studios that share some students but own their own records and prices. No-code tables could not enforce that safely." },
+      { period: "Phase 3", title: "Supabase brought in", copy: "Supabase Postgres became the system of record, with row-level security and audited database functions behind a Worker API. A custom staff app replaced the Softr portals area by area. Airtable stayed as a fallback during the move and the public widgets kept their addresses." },
+      { period: "Today", title: "One platform, staged rollout", copy: "Three studios live and built for eleven. New modules ship to a protected test site first and go live only when the owner says so, each with a one-step rollback." }
+    ],
+    tour: [
+      { image: "home", title: "Home: the studio day on one screen", copy: "Who is checked in, money received today, the next belt test and what needs the owner, with today's classes against the 20-student capacity.", wide: true },
+      { image: "kiosk", title: "Self check-in kiosk", copy: "Students scan their card or type their number. The kiosk shows first name, belt and class only, then resets for the next student." },
+      { image: "phone-home-ko", title: "Phone-first, in Korean", copy: "Owners run the day from a phone in English, Korean or Spanish. The same app, not a separate mobile version.", phone: true },
+      { image: "trials", title: "Trials and sign-ups", copy: "Website applications arrive with a phone photo and typed signature. Staff choose 2 or 9 weeks, record how it was paid, and approve." },
+      { image: "students", title: "Students and families", copy: "Belt distribution, membership and WT renewal dates, weekly class use, family links and quick actions in one roster." },
+      { image: "ids", title: "Student ID cards", copy: "Six designs, Korean name rails, exact card sizes, batch sheets with cut marks and a remembered print scale. The QR belongs to the student, so reprints never replace it." },
+      { image: "testing", title: "Belt testing", copy: "Friday and Saturday rosters, application and fee status, Pass / Retest / No show and one approval that updates belts, ID cards and certificates together." },
+      { image: "renewal", title: "Renewals and agreements", copy: "Build a 1, 2 or 3 payment renewal, review it, then send a link. The family signs on their phone; the wording is frozen at signing." },
+      { image: "staff", title: "Staff hours and pay", copy: "Two-week pay periods, daily hours, dated deductions and shift approvals, with rates visible only to the owner." },
+      { image: "finance", title: "Income and payment matching", copy: "Every received payment in one book. Zelle and Venmo emails are matched to students automatically, and anything unclear waits for staff." },
+      { image: "schedule", title: "Schedule and website publishing", copy: "Monthly events and weekly classes, published to each studio's website in English and Spanish. Saving and publishing are separate steps." },
+      { image: "setup", title: "New studio setup", copy: "A skippable nine-step setup that copies reviewed settings (belts, fees, templates) to a new studio, never another studio's students or staff." },
+      { image: "receptionist", title: "AI phone and text receptionist", copy: "Answers families from the published schedule, books trial interest and hands pricing or anything uncertain to the front desk.", wide: true }
+    ],
+    features: [
+      { title: "Check-in and attendance", items: ["Staff search by name, number or parent phone", "Camera QR scanning on a phone or tablet", "Restricted self check-in kiosk", "Class capacity, weekly class limits and visits without a class", "Same-day Undo with an audit trail"] },
+      { title: "Students and families", items: ["One record per student shared across sister studios", "Family and contact editing with version checks", "Vacation holds and medical credits", "Private lessons, referrals and staff notes", "Excel import and photo ZIP review with human matching"] },
+      { title: "ID cards and printing", items: ["Six card designs plus a custom designer", "Korean names on the card rail and background", "Single, batch and card-printer PDFs", "Per-device print scale and paper sizes", "Stable QR that survives every reprint"] },
+      { title: "Belt testing and tournaments", items: ["Monthly test rosters by day", "Applications, fees and credits to a later test", "Pass all with individual exceptions", "Certificates and promoted IDs in one step", "Tournament registrations, fees and results"] },
+      { title: "Trials, enrollment and renewals", items: ["Public sign-up forms in three languages", "Phone photo with on-device background removal", "Typed signatures and frozen legal wording", "1, 2 or 3 payment renewal plans", "Separate staff approval before anything is sent"] },
+      { title: "Money", items: ["Income book for cash, check, Zelle, Venmo and card", "Automatic Zelle and Venmo email matching", "Tuition reminders three days before due", "Family discounts and split payments", "Nothing is ever charged automatically"] },
+      { title: "Staff and studios", items: ["Hours, deductions and pay review", "Shift submission and owner approval", "Role and studio permissions on the server", "New studio setup wizard", "Eleven studios, each owning its own settings"] },
+      { title: "Website and communication", items: ["Class schedules and events published to Squarespace", "Trial booking widget", "AI phone and text receptionist with staff hand-off", "Trial follow-up and renewal emails", "English, Korean and Spanish throughout"] }
     ],
     codeLabel: "Retry-safe check-in through the Worker API",
     code: `// Sanitized illustrative excerpt - not production code
@@ -792,6 +826,9 @@ const resumeTools = [
   "ShotGrid",
   "Ftrack",
   "Airtable",
+  "Softr",
+  "Supabase / Postgres",
+  "Cloudflare Workers and Pages",
   "Jira",
   "Asana",
   "Google Workspace",
@@ -820,6 +857,7 @@ const capabilities = [
   "Browser automation and operational tooling",
   "Media analysis prototypes",
   "Airtable, Softr and lightweight data systems",
+  "Supabase Postgres, Cloudflare Workers and production web apps",
   "Documentation, operator training and QA",
   "AI-assisted workflow experimentation with human review"
 ];
@@ -879,7 +917,12 @@ function layout({ title, description, active, prefix = "", body }) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="${escapeHtml(description)}">
     <title>${escapeHtml(title)}</title>
-    <link rel="icon" href="data:,">
+    <meta property="og:title" content="${escapeHtml(title)}">
+    <meta property="og:description" content="${escapeHtml(description)}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="${SITE_URL}assets/images/og-card.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="${prefix}styles.css?v=stage2-20260716f">
     <script src="${prefix}script.js?v=stage2-20260716f" defer></script>
   </head>
@@ -921,13 +964,13 @@ function projectStaticPreview(project, prefix = "", compact = false) {
 
   if (project.demo === "video") {
     return `<span class="project-visual project-visual-image project-preview${modifier}">
-      <img src="${prefix}assets/images/vmaf-anime-comparison.png" alt="Original anime-style reference and compressed-frame quality comparison">
+      <img src="${prefix}assets/images/vmaf-anime-comparison.jpg" alt="Original anime-style reference and compressed-frame quality comparison">
     </span>`;
   }
 
   if (project.demo === "oped") {
     return `<span class="project-visual project-visual-image project-preview${modifier}">
-      <img src="${prefix}assets/images/op-ed-anime-sequence.png" alt="Three original anime-style frames representing recap, opening and ending sequences">
+      <img src="${prefix}assets/images/op-ed-anime-sequence.jpg" alt="Three original anime-style frames representing recap, opening and ending sequences">
     </span>`;
   }
 
@@ -1262,7 +1305,7 @@ function videoDemo() {
       <div><span>Decision</span><strong>Human review</strong></div>
     </div>
     <figure class="generated-production-visual">
-      <img src="../../assets/images/vmaf-anime-comparison.png" alt="Original anime-style reference frame beside a compressed comparison frame">
+      <img src="../../assets/images/vmaf-anime-comparison.jpg" alt="Original anime-style reference frame beside a compressed comparison frame">
       <figcaption>Original publish-safe production frame created for this reconstruction. Left: reference. Right: intentionally compressed comparison.</figcaption>
     </figure>
     <div class="video-panes">
@@ -1299,7 +1342,7 @@ function opedDemo() {
     </div>
     <p class="demo-values-note">Fictional demonstration values.</p>
     <figure class="generated-production-visual">
-      <img src="../../assets/images/op-ed-anime-sequence.png" alt="Original anime-style recap, opening and ending sequence frames">
+      <img src="../../assets/images/op-ed-anime-sequence.jpg" alt="Original anime-style recap, opening and ending sequence frames">
       <figcaption>Original publish-safe anime-style frames created for timeline analysis: recap, opening sequence and ending sequence.</figcaption>
     </figure>
     <div class="oped-layout">
@@ -1507,6 +1550,45 @@ function featuredSystem(project, index) {
   </article>`;
 }
 
+function platformTour(project) {
+  if (!project.tour) return "";
+  return `<section class="section platform-tour" id="tour">
+    <div class="shell">
+      <div class="section-heading"><p class="section-kicker">Platform tour</p><h2>What staff, students and families actually see.</h2><p class="section-summary">Redrawn screens with fictional students, staff and amounts. The layouts, flows and rules match the real platform; nothing here is production data.</p></div>
+      <div class="tour-grid">
+        ${project.tour.map((shot) => `<figure class="tour-shot${shot.wide ? " is-wide" : ""}${shot.phone ? " is-phone" : ""}">
+          <a href="../../assets/images/ktkd-one/${shot.image}.webp" class="tour-image"><img src="../../assets/images/ktkd-one/${shot.image}.webp" alt="${escapeHtml(`Fictional K-TKD One screen: ${shot.title}`)}" loading="lazy" decoding="async" width="${shot.phone ? 780 : 1440}" height="${shot.phone ? 1688 : 900}"></a>
+          <figcaption><strong>${escapeHtml(shot.title)}</strong><span>${escapeHtml(shot.copy)}</span></figcaption>
+        </figure>`).join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
+function platformTimeline(project) {
+  if (!project.timeline) return "";
+  return `<section class="section case-section section-ruled" id="history">
+    <div class="shell">
+      <div class="section-heading"><p class="section-kicker">How it grew</p><h2>From a no-code calendar to a production database.</h2></div>
+      <ol class="platform-timeline">
+        ${project.timeline.map((step, index) => `<li><span class="timeline-index">${String(index + 1).padStart(2, "0")}</span><p class="timeline-period">${escapeHtml(step.period)}</p><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.copy)}</p></li>`).join("")}
+      </ol>
+    </div>
+  </section>`;
+}
+
+function featureMap(project) {
+  if (!project.features) return "";
+  return `<section class="section case-section feature-map-section" id="features">
+    <div class="shell">
+      <div class="section-heading"><p class="section-kicker">Everything it does</p><h2>Eight areas of a studio, one shared record.</h2></div>
+      <div class="feature-map">
+        ${project.features.map((group) => `<article><h3>${escapeHtml(group.title)}</h3><ul>${group.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></article>`).join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
 function renderProjectPage(project) {
   const body = `<section class="page-hero case-hero editorial-project-hero">
     <div class="shell">
@@ -1520,6 +1602,7 @@ function renderProjectPage(project) {
       </div>
       <div class="hero-actions">
         <a class="button button-primary" href="#demonstration">View functional demonstration</a>
+        ${project.tour ? `<a class="button button-secondary" href="#tour">Platform tour</a>` : ""}
         <a class="button button-secondary" href="../../projects.html">All projects</a>
       </div>
       ${metaGrid(project)}
@@ -1531,6 +1614,7 @@ function renderProjectPage(project) {
       ${outcomeStrip(project)}
     </div>
   </section>
+  ${platformTour(project)}
   <article class="project-story">
     <section class="section case-section" id="problem">
       <div class="shell story-grid">
@@ -1551,6 +1635,8 @@ function renderProjectPage(project) {
         </div>
       </div>
     </section>
+    ${platformTimeline(project)}
+    ${featureMap(project)}
     <section class="section case-section workflow-section" id="workflow">
       <div class="shell">
         <div class="section-heading"><p class="section-kicker">Workflow and architecture</p><h2>Who acts, what changes and what happens next.</h2></div>
@@ -1626,6 +1712,23 @@ function movedPage(title, target) {
 </html>`;
 }
 
+function notFoundPage() {
+  // GitHub Pages serves this file for any missing path, at any depth, so every link is absolute.
+  const body = `<section class="page-hero">
+    <div class="shell">
+      <p class="eyebrow">Page not found</p>
+      <h1>That page moved or never existed.</h1>
+      <p>Try the work index, or jump straight to the K-TKD One case study.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="${SITE_URL}index.html">Go to the homepage</a>
+        <a class="button button-secondary" href="${SITE_URL}projects/ktkd-one/index.html">K-TKD One case study</a>
+        <a class="button button-secondary" href="${SITE_URL}projects.html">All projects</a>
+      </div>
+    </div>
+  </section>`;
+  return layout({ title: "Page not found | Ali Aslam", description: "This page could not be found.", active: "", prefix: SITE_URL, body });
+}
+
 function homePage() {
   const templatePath = join(ROOT, "scripts/templates/home-dashboard.html");
 
@@ -1637,16 +1740,33 @@ function homePage() {
 }
 
 function projectsPage() {
-  const core = publicProjects.slice(0, 4).map((project) => projectCard(project)).join("");
-  const additional = publicProjects.slice(4).map((project) => projectCard(project)).join("");
+  const flagship = publicProjects.find((project) => project.slug === "ktkd-one");
+  const others = publicProjects.filter((project) => project !== flagship);
+  const core = others.slice(0, 4).map((project) => projectCard(project)).join("");
+  const additional = others.slice(4).map((project) => projectCard(project)).join("");
   const body = `<section class="page-hero">
     <div class="shell">
       <p class="eyebrow">Selected systems</p>
       <h1>Production workflow case studies.</h1>
-      <p>Working tools, experimental prototypes and sanitized public reconstructions across asset tracking, browser automation, media review and AI-assisted production support.</p>
+      <p>A live operations platform, working tools, experimental prototypes and sanitized public reconstructions across asset tracking, browser automation, media review and AI-assisted production support.</p>
     </div>
   </section>
-  <section class="section">
+  ${flagship ? `<section class="section">
+    <div class="shell">
+      <div class="section-heading"><p class="section-kicker">Flagship build</p><h2>A live platform that runs a studio network every day.</h2></div>
+      <article class="flagship-card">
+        <a class="flagship-card-image" href="projects/${flagship.slug}/index.html"><img src="assets/images/ktkd-one/home.webp" alt="Fictional K-TKD One Home screen" width="1440" height="900" loading="lazy" decoding="async"></a>
+        <div class="flagship-card-body">
+          ${statusBadge(flagship.status)}
+          <h3>${escapeHtml(flagship.title)}</h3>
+          <p>${escapeHtml(flagship.purpose)}</p>
+          ${tagList(flagship.technologies.slice(0, 6))}
+          <div class="hero-actions"><a class="button button-primary" href="projects/${flagship.slug}/index.html">Read the case study</a><a class="button button-secondary" href="demos/ktkd-one/index.html">Try the demo</a></div>
+        </div>
+      </article>
+    </div>
+  </section>` : ""}
+  <section class="section section-ruled">
     <div class="shell">
       <div class="section-heading"><p class="section-kicker">Core workflow systems</p><h2>Assets, readiness, review and production data.</h2></div>
       <div class="project-index-grid">${core}</div>
@@ -1654,7 +1774,7 @@ function projectsPage() {
   </section>
   <section class="section section-ruled">
     <div class="shell">
-      <div class="section-heading"><p class="section-kicker">Additional systems</p><h2>Scheduling and instructional-media experiments.</h2></div>
+      <div class="section-heading"><p class="section-kicker">Additional systems</p><h2>Instructional-media experiments.</h2></div>
       <div class="project-index-grid">${additional}</div>
     </div>
   </section>`;
@@ -1681,6 +1801,7 @@ function aboutPage() {
       <div class="rich-text">
         <p>My experience connects streaming media operations, animation and VFX production, localization, media quality control, asset delivery, vendor coordination, production tracking and operational documentation.</p>
         <p>The common thread is practical coordination: understand what the team needs to deliver, make the status visible, prepare reviews, identify blockers early and work with technical partners when the process or tool needs to change.</p>
+        <p>My largest current build is <a href="projects/ktkd-one/index.html">K-TKD One</a>, a live operations platform for a network of Taekwondo studios. It started as an Airtable and Softr calendar and, as the system expanded, grew into a Supabase and Cloudflare web app that studio owners use every day in English, Korean and Spanish.</p>
       </div>
     </div>
   </section>
@@ -1971,7 +2092,7 @@ td { color: #273638; }
 .calendar-event-row strong, .calendar-event-row span { display: block; }
 .calendar-event-row strong { color: #1f2926; font-size: 0.78rem; }
 .calendar-event-row span { overflow: hidden; color: #6d7974; font-size: 0.68rem; text-overflow: ellipsis; white-space: nowrap; }
-.calendar-chip { padding: 0.22rem 0.4rem; border-radius: 3px; font-family: var(--mono); font-size: 0.61rem; text-transform: uppercase; white-space: nowrap; }
+.calendar-chip { padding: 0.22rem 0.4rem; border-radius: 3px; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; white-space: nowrap; }
 .calendar-chip.is-published { background: #dcefe3; color: #28784f; }
 .calendar-chip.is-review { background: #f8e5ca; color: #9b5a1f; }
 .calendar-edit { border: 0; background: transparent; color: #8a4b2f; font-family: var(--mono); font-size: 0.66rem; font-weight: 800; cursor: pointer; }
@@ -1979,7 +2100,7 @@ td { color: #273638; }
 .calendar-week-grid > div { display: grid; gap: 0.22rem; min-height: 92px; padding: 0.6rem; border: 1px solid #dae3de; background: #f6f9f7; }
 .calendar-week-grid b { color: #253b35; font-size: 0.76rem; }
 .calendar-week-grid span, .calendar-week-grid em { color: #6e7b75; font-size: 0.68rem; font-style: normal; }
-.calendar-week-grid em { align-self: end; color: #bb5f31; font-family: var(--mono); font-size: 0.61rem; }
+.calendar-week-grid em { align-self: end; color: #bb5f31; font-family: var(--mono); font-size: 0.68rem; }
 .calendar-panel-note { margin: 0.75rem 0 0; color: #6e7b75 !important; font-size: 0.72rem; }
 .calendar-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding: 2px; background: #d7e0db; }
 .calendar-month-day { min-height: 46px; padding: 0.35rem; background: #ffffff; color: #3b4843; font-family: var(--mono); font-size: 0.66rem; }
@@ -2041,7 +2162,7 @@ td { color: #273638; }
 .ktkd-id-controls p { margin: 0; color: #4f5d58 !important; font-size: 0.8rem; }
 .ktkd-id-controls dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; }
 .ktkd-id-controls dl div { padding: 0.55rem; border: 1px solid #dce4df; border-radius: 4px; background: #f7faf8; }
-.ktkd-id-controls dt { color: #65716d; font-family: var(--mono); font-size: 0.62rem; text-transform: uppercase; }
+.ktkd-id-controls dt { color: #65716d; font-family: var(--mono); font-size: 0.68rem; text-transform: uppercase; }
 .ktkd-id-controls dd { margin: 0.2rem 0 0; color: #17201e; font-size: 0.82rem; font-weight: 800; }
 .ktkd-kiosk { display: grid; justify-items: center; gap: 0.35rem; margin: 0.85rem; padding: 1.4rem 1rem; border-radius: 8px; background: #0b1e36; color: #ffffff; text-align: center; }
 .ktkd-kiosk-initials { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #f4c542; color: #0b1e36; font-size: 1.3rem; font-weight: 850; }
@@ -2168,7 +2289,7 @@ td { color: #273638; }
 .oms-file-list table { min-width: 0; font-size: 0.65rem; }
 .oms-file-list th, .oms-file-list td { padding: 0.35rem 0.4rem; border-color: #262a28; }
 .oms-file-list th { position: sticky; top: 0; z-index: 1; background: #171a18; color: #89928d; }
-.oms-file-list td code { padding: 0; background: transparent; color: #d3d9d5; font-size: 0.62rem; }
+.oms-file-list td code { padding: 0; background: transparent; color: #d3d9d5; font-size: 0.68rem; }
 .oms-file-list .status-badge { padding: 0.15rem 0.3rem; border-radius: 2px; background: #2f873c; color: white; font-size: 0.58rem; text-transform: uppercase; }
 .oms-file-list .queue-toggle { min-height: 25px; padding: 0.15rem 0.3rem; border-radius: 2px; font-size: 0.58rem; }
 .oms-queue { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: center; min-height: 48px; padding: 0.45rem 0.7rem; border-top: 1px solid #292e2b; font-size: 0.65rem; }
@@ -2176,7 +2297,7 @@ td { color: #273638; }
 .oms-queue small { color: #89928d; }
 .oms-queue ol { display: flex; gap: 0.4rem; min-width: 0; margin: 0; padding: 0; list-style: none; overflow: hidden; }
 .oms-queue li { min-width: 0; color: #a8b0ab; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.oms-queue li code { padding: 0; background: transparent; color: inherit; font-size: 0.6rem; }
+.oms-queue li code { padding: 0; background: transparent; color: inherit; font-size: 0.68rem; }
 .inventory-impact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #343738; }
 .inventory-impact div { padding: 1rem; border-right: 1px solid #343738; }
 .inventory-impact div:last-child { border-right: 0; }
@@ -2201,7 +2322,7 @@ td { color: #273638; }
 .frame-art b { position: absolute; left: 0.65rem; top: 0.6rem; padding: 0.2rem 0.35rem; background: rgba(10,12,12,0.8); color: #d8e2df; font-family: var(--mono); font-size: 0.65rem; }
 .frame-b { background: linear-gradient(#2d3535 0 46%, #211d1b 46% 100%); }
 .frame-b .frame-subject { left: 31%; filter: saturate(0.7); }
-.difference-box { left: 25% !important; bottom: 12%; width: 27%; height: 66%; border: 2px solid #f4a54f; color: #f4c08a; font-family: var(--mono); font-size: 0.6rem; padding: 0.2rem; }
+.difference-box { left: 25% !important; bottom: 12%; width: 27%; height: 66%; border: 2px solid #f4a54f; color: #f4c08a; font-family: var(--mono); font-size: 0.68rem; padding: 0.2rem; }
 .screenshot-strip span { border: 1px solid #455052; background: linear-gradient(150deg, #2d3a3c 0 48%, #162021 48%); }
 .screenshot-strip .sample-two { background: linear-gradient(30deg, #382c26 0 48%, #1b2223 48%); }
 .screenshot-strip .sample-three { background: linear-gradient(90deg, #172021 0 40%, #8a5b3a 40% 48%, #1f292a 48%); }
@@ -2261,10 +2382,10 @@ td { color: #273638; }
 .preview-timeline b:nth-child(1) { left: 18%; }
 .preview-timeline b:nth-child(2) { left: 48%; width: 8%; background: var(--blue); }
 .preview-timeline b:nth-child(3) { left: 71%; width: 16%; background: var(--gold); }
-.preview-technical { color: #8f9894; font-family: var(--mono); font-size: 0.62rem; }
+.preview-technical { color: #8f9894; font-family: var(--mono); font-size: 0.68rem; }
 .preview-oped { display: grid; grid-template-columns: 70px 1fr; gap: 0.6rem; padding: 0.7rem; }
 .preview-episodes { display: grid; align-content: start; gap: 0.35rem; }
-.preview-episodes i { padding: 0.35rem; border: 1px solid #373c3f; background: #1d2024; color: #9da5a2; font-family: var(--mono); font-size: 0.62rem; font-style: normal; }
+.preview-episodes i { padding: 0.35rem; border: 1px solid #373c3f; background: #1d2024; color: #9da5a2; font-family: var(--mono); font-size: 0.68rem; font-style: normal; }
 .preview-episodes i:first-child { border-color: var(--accent); color: white; }
 .preview-waveforms { position: relative; display: grid; align-content: center; gap: 0.45rem; overflow: hidden; }
 .preview-waveforms b { display: block; height: 18px; background: repeating-linear-gradient(90deg, #263238 0 3px, #52636a 3px 5px, #1b2226 5px 8px); clip-path: polygon(0 50%, 4% 22%, 8% 78%, 12% 35%, 18% 66%, 24% 18%, 31% 74%, 38% 42%, 45% 62%, 53% 28%, 62% 73%, 70% 40%, 78% 68%, 87% 30%, 94% 72%, 100% 50%); }
@@ -2379,6 +2500,51 @@ td { color: #273638; }
 .disclosure-grid .case-disclosure { height: 100%; }
 .supporting-module { margin: 0 0 4rem; padding: 0; border-bottom: 0; }
 .supporting-module .case-disclosure { background: var(--surface); }
+.flagship-card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.6rem; align-items: center; padding: 1.2rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+.flagship-card-image { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; }
+.flagship-card-body { display: grid; gap: 0.75rem; align-content: start; }
+.flagship-card-body h3, .flagship-card-body p { margin: 0; }
+.flagship-card-body h3 { font-size: 1.45rem; line-height: 1.2; }
+.flagship-card-body p { color: var(--muted); }
+.flagship-card .hero-actions { margin-top: 0.4rem; }
+@media (max-width: 980px) { .flagship-card { grid-template-columns: minmax(0, 1fr); } }
+.platform-tour { padding-top: 0; }
+.platform-tour .section-summary { color: var(--muted); }
+.tour-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.tour-shot { display: grid; align-content: start; gap: 0.75rem; margin: 0; min-width: 0; }
+.tour-shot.is-wide { grid-column: 1 / -1; }
+.tour-image { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #f4f4f1; box-shadow: var(--shadow); }
+.tour-image img { width: 100%; height: auto; transition: transform 0.35s ease; }
+.tour-image:hover img { transform: scale(1.012); }
+.tour-shot.is-phone { grid-row: span 2; }
+.tour-shot.is-phone .tour-image { width: min(100%, 340px); justify-self: center; border-radius: 28px; border: 8px solid #0d1016; }
+.tour-shot figcaption { display: grid; gap: 0.2rem; max-width: 760px; }
+.tour-shot figcaption strong { font-size: 1.02rem; }
+.tour-shot figcaption span { color: var(--muted); font-size: 0.95rem; }
+.platform-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.platform-timeline li { position: relative; display: grid; align-content: start; gap: 0.35rem; padding: 1.2rem 1.1rem 1.25rem; border: 1px solid var(--line); border-top: 4px solid #0047a0; border-radius: var(--radius); background: var(--surface); }
+.platform-timeline li:first-child { border-top-color: #b87925; }
+.platform-timeline li:nth-child(3) { border-top-color: #1f8a52; }
+.platform-timeline li:last-child { border-top-color: #cd2e3a; }
+.platform-timeline h3, .platform-timeline p { margin: 0; }
+.platform-timeline h3 { font-size: 1.12rem; }
+.platform-timeline p { color: var(--muted); font-size: 0.95rem; }
+.timeline-index { color: var(--muted); font-family: var(--mono); font-size: 0.78rem; font-weight: 700; }
+.timeline-period { color: var(--ink) !important; font-size: 0.82rem !important; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.feature-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.feature-map article { padding: 1.15rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.feature-map h3 { margin: 0 0 0.6rem; font-size: 1.02rem; }
+.feature-map ul { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.feature-map li { position: relative; padding-left: 1rem; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.feature-map li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: #0047a0; }
+@media (max-width: 1120px) {
+  .feature-map, .platform-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .tour-grid, .feature-map, .platform-timeline { grid-template-columns: minmax(0, 1fr); }
+  .tour-shot.is-wide { grid-column: auto; }
+  .tour-shot.is-phone { grid-row: auto; }
+}
 @media (max-width: 1120px) {
   .nav-toggle { display: block; }
   .nav-links { position: absolute; top: 64px; left: 1rem; right: 1rem; display: none; flex-direction: column; align-items: stretch; padding: 0.6rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
@@ -2894,6 +3060,14 @@ const resumeText = `RESUME
 SUMMARY
 Production operations and media workflow professional with experience across animation, VFX, streaming media, localization, digital distribution and post-production. Builds clear trackers, review systems, status reporting and lightweight tools for evolving creative workflows.
 
+SELECTED PROJECT
+K-TKD One - multi-studio Taekwondo operations platform (2026 - present)
+Product owner partner, system designer and AI-assisted builder
+- Designed and shipped a trilingual (English, Korean, Spanish) staff web app that runs daily administration for a Taekwondo studio network: check-in and kiosk, students and families, QR ID cards, belt testing and certificates, trials, renewals and signed agreements, recorded payments, staff pay and website schedules.
+- Started on Airtable and Softr; as the system expanded, brought in Supabase Postgres with row-level security and audited functions behind a Cloudflare Workers API, migrating one area at a time.
+- Built retry-safe saves, server-side studio permissions, automatic Zelle and Venmo email matching with staff review, and an AI phone and text receptionist that hands off to staff.
+- Released dozens of small, reversible updates through protected test previews, about 3,000 automated tests and a release guard with recorded rollback.
+
 EMPLOYMENT
 ${employment.map((job) => `${job.company} - ${job.role}
 ${job.dates}
@@ -2972,6 +3146,7 @@ The interactive demos are public reconstructions with fictional internal-tool da
 - Reconciliation fixture rows are mirrored in \`assets/data/reconciliation-fixtures.json\`.
 - Sanitized code examples are collected in \`assets/code/sanitized-excerpts.md\`.
 - K-TKD One uses fictional students, numbers and values only, plus authorized public K-Taekwondo details and earlier public calendar imagery. No private hosts, project identifiers or records are included.
+- The K-TKD One platform tour images are redrawn mockups with fictional data. Their source is \`scripts/mockups/ktkd-one/\`: run \`node scripts/mockups/ktkd-one/render.mjs\` (needs Playwright), then \`python3 scripts/mockups/ktkd-one/optimize.py\` to refresh the WebP files in \`scripts/source-assets/images/ktkd-one/\`.
 
 ## Add Or Update A Project
 
@@ -3078,7 +3253,10 @@ secrets/
 
 # Editor state
 .vscode/
-.idea/`;
+.idea/
+
+# Intermediate mockup renders (WebP copies live in scripts/source-assets)
+scripts/mockups/**/.render/`;
 
 const excerpts = `# Sanitized Code Excerpts
 
@@ -3223,20 +3401,24 @@ const requiredCopies = [
   ["scripts/templates/demos/file-linking-search/index.html", "demos/file-linking-search/index.html"],
   ["scripts/templates/demos/asset-status-reconciliation/index.html", "demos/asset-status-reconciliation/index.html"],
   ["scripts/source-assets/images/media-inventory-overlay-sanitized.jpeg", "assets/images/media-inventory-overlay-sanitized.jpeg"],
-  ["scripts/source-assets/images/op-ed-anime-sequence.png", "assets/images/op-ed-anime-sequence.png"],
-  ["scripts/source-assets/images/vmaf-anime-comparison.png", "assets/images/vmaf-anime-comparison.png"],
+  ["scripts/source-assets/images/op-ed-anime-sequence.jpg", "assets/images/op-ed-anime-sequence.jpg"],
+  ["scripts/source-assets/images/vmaf-anime-comparison.jpg", "assets/images/vmaf-anime-comparison.jpg"],
   ["scripts/source-assets/images/ktaekwondo-calendar-august-2026.png", "assets/images/ktaekwondo-calendar-august-2026.png"],
   ["scripts/source-assets/images/ktaekwondo-calendar-dashboard.png", "assets/images/ktaekwondo-calendar-dashboard.png"],
   ["scripts/source-assets/images/ktkd-one-preview.svg", "assets/images/ktkd-one-preview.svg"],
+  ["scripts/source-assets/images/og-card.jpg", "assets/images/og-card.jpg"],
   ["scripts/source-assets/images/ktaekwondo-keyframe-01.jpg", "assets/images/ktaekwondo-keyframe-01.jpg"],
   ["scripts/source-assets/images/ktaekwondo-keyframe-02.jpg", "assets/images/ktaekwondo-keyframe-02.jpg"],
   ["scripts/source-assets/images/ktaekwondo-keyframe-03.jpg", "assets/images/ktaekwondo-keyframe-03.jpg"],
   ["scripts/source-assets/images/ktaekwondo-keyframe-04.jpg", "assets/images/ktaekwondo-keyframe-04.jpg"],
-  ["scripts/source-assets/images/ktaekwondo-keyframe-05.jpg", "assets/images/ktaekwondo-keyframe-05.jpg"]
+  ["scripts/source-assets/images/ktaekwondo-keyframe-05.jpg", "assets/images/ktaekwondo-keyframe-05.jpg"],
+  ...projects.flatMap((project) => (project.tour || []).map((shot) => [`scripts/source-assets/images/ktkd-one/${shot.image}.webp`, `assets/images/ktkd-one/${shot.image}.webp`]))
 ];
 
 for (const [source, output] of requiredCopies) copyRequired(source, output);
 
+write("assets/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#15171a"/><text x="32" y="43" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#f3f0e9">AA</text><rect x="14" y="50" width="36" height="4" rx="2" fill="#e56835"/></svg>`);
+write("404.html", notFoundPage());
 write("index.html", homePage());
 write("projects.html", projectsPage());
 write("about.html", aboutPage());

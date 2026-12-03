@@ -3,9 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios.">
+    <meta name="description" content="Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios. It began on Airtable and Softr; as the system expanded, Supabase was brought in as the database underneath it.">
     <title>K-TKD One: Multi-Studio Taekwondo Operations Platform | Ali Aslam</title>
-    <link rel="icon" href="data:,">
+    <meta property="og:title" content="K-TKD One: Multi-Studio Taekwondo Operations Platform | Ali Aslam">
+    <meta property="og:description" content="Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios. It began on Airtable and Softr; as the system expanded, Supabase was brought in as the database underneath it.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ali1128.github.io/ali-aslam-portfolio/assets/images/og-card.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../styles.css?v=stage2-20260716f">
     <script src="../../script.js?v=stage2-20260716f" defer></script>
   </head>
@@ -38,16 +43,17 @@
       <div class="project-hero-heading">
         <div>
           <h1>K-TKD One: Multi-Studio Taekwondo Operations Platform</h1>
-          <p class="project-function">Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios.</p>
+          <p class="project-function">Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios. It began on Airtable and Softr; as the system expanded, Supabase was brought in as the database underneath it.</p>
         </div>
         <span class="status-badge">Live production platform in staged rollout</span>
       </div>
       <div class="hero-actions">
         <a class="button button-primary" href="#demonstration">View functional demonstration</a>
+        <a class="button button-secondary" href="#tour">Platform tour</a>
         <a class="button button-secondary" href="../../projects.html">All projects</a>
       </div>
       <dl class="metadata-grid">
-    <div><dt>Status</dt><dd>Live production platform in staged rollout</dd></div><div><dt>Role</dt><dd>Product owner partner, system designer and AI-assisted builder</dd></div><div><dt>Users</dt><dd>Studio owners and masters, instructors, front-desk staff, families and HQ</dd></div><div><dt>Scale</dt><dd>Built for an 11-studio network; three studios in the current live rollout</dd></div><div><dt>Tools</dt><dd>JavaScript (ES modules), Cloudflare Pages, Cloudflare Workers, TypeScript</dd></div>
+    <div><dt>Status</dt><dd>Live production platform in staged rollout</dd></div><div><dt>Role</dt><dd>Product owner partner, system designer and AI-assisted builder</dd></div><div><dt>Users</dt><dd>Studio owners and masters, instructors, front-desk staff, families and HQ</dd></div><div><dt>Scale</dt><dd>Built for an 11-studio network; three studios in the current live rollout</dd></div><div><dt>Tools</dt><dd>JavaScript (ES modules), Cloudflare Workers, Supabase Postgres, Airtable + Softr (first version)</dd></div>
   </dl>
     </div>
   </section>
@@ -142,12 +148,59 @@
   </div>
     </div>
   </section>
+  <section class="section platform-tour" id="tour">
+    <div class="shell">
+      <div class="section-heading"><p class="section-kicker">Platform tour</p><h2>What staff, students and families actually see.</h2><p class="section-summary">Redrawn screens with fictional students, staff and amounts. The layouts, flows and rules match the real platform; nothing here is production data.</p></div>
+      <div class="tour-grid">
+        <figure class="tour-shot is-wide">
+          <a href="../../assets/images/ktkd-one/home.webp" class="tour-image"><img src="../../assets/images/ktkd-one/home.webp" alt="Fictional K-TKD One screen: Home: the studio day on one screen" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Home: the studio day on one screen</strong><span>Who is checked in, money received today, the next belt test and what needs the owner, with today's classes against the 20-student capacity.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/kiosk.webp" class="tour-image"><img src="../../assets/images/ktkd-one/kiosk.webp" alt="Fictional K-TKD One screen: Self check-in kiosk" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Self check-in kiosk</strong><span>Students scan their card or type their number. The kiosk shows first name, belt and class only, then resets for the next student.</span></figcaption>
+        </figure><figure class="tour-shot is-phone">
+          <a href="../../assets/images/ktkd-one/phone-home-ko.webp" class="tour-image"><img src="../../assets/images/ktkd-one/phone-home-ko.webp" alt="Fictional K-TKD One screen: Phone-first, in Korean" loading="lazy" decoding="async" width="780" height="1688"></a>
+          <figcaption><strong>Phone-first, in Korean</strong><span>Owners run the day from a phone in English, Korean or Spanish. The same app, not a separate mobile version.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/trials.webp" class="tour-image"><img src="../../assets/images/ktkd-one/trials.webp" alt="Fictional K-TKD One screen: Trials and sign-ups" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Trials and sign-ups</strong><span>Website applications arrive with a phone photo and typed signature. Staff choose 2 or 9 weeks, record how it was paid, and approve.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/students.webp" class="tour-image"><img src="../../assets/images/ktkd-one/students.webp" alt="Fictional K-TKD One screen: Students and families" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Students and families</strong><span>Belt distribution, membership and WT renewal dates, weekly class use, family links and quick actions in one roster.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/ids.webp" class="tour-image"><img src="../../assets/images/ktkd-one/ids.webp" alt="Fictional K-TKD One screen: Student ID cards" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Student ID cards</strong><span>Six designs, Korean name rails, exact card sizes, batch sheets with cut marks and a remembered print scale. The QR belongs to the student, so reprints never replace it.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/testing.webp" class="tour-image"><img src="../../assets/images/ktkd-one/testing.webp" alt="Fictional K-TKD One screen: Belt testing" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Belt testing</strong><span>Friday and Saturday rosters, application and fee status, Pass / Retest / No show and one approval that updates belts, ID cards and certificates together.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/renewal.webp" class="tour-image"><img src="../../assets/images/ktkd-one/renewal.webp" alt="Fictional K-TKD One screen: Renewals and agreements" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Renewals and agreements</strong><span>Build a 1, 2 or 3 payment renewal, review it, then send a link. The family signs on their phone; the wording is frozen at signing.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/staff.webp" class="tour-image"><img src="../../assets/images/ktkd-one/staff.webp" alt="Fictional K-TKD One screen: Staff hours and pay" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Staff hours and pay</strong><span>Two-week pay periods, daily hours, dated deductions and shift approvals, with rates visible only to the owner.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/finance.webp" class="tour-image"><img src="../../assets/images/ktkd-one/finance.webp" alt="Fictional K-TKD One screen: Income and payment matching" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Income and payment matching</strong><span>Every received payment in one book. Zelle and Venmo emails are matched to students automatically, and anything unclear waits for staff.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/schedule.webp" class="tour-image"><img src="../../assets/images/ktkd-one/schedule.webp" alt="Fictional K-TKD One screen: Schedule and website publishing" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>Schedule and website publishing</strong><span>Monthly events and weekly classes, published to each studio's website in English and Spanish. Saving and publishing are separate steps.</span></figcaption>
+        </figure><figure class="tour-shot">
+          <a href="../../assets/images/ktkd-one/setup.webp" class="tour-image"><img src="../../assets/images/ktkd-one/setup.webp" alt="Fictional K-TKD One screen: New studio setup" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>New studio setup</strong><span>A skippable nine-step setup that copies reviewed settings (belts, fees, templates) to a new studio, never another studio's students or staff.</span></figcaption>
+        </figure><figure class="tour-shot is-wide">
+          <a href="../../assets/images/ktkd-one/receptionist.webp" class="tour-image"><img src="../../assets/images/ktkd-one/receptionist.webp" alt="Fictional K-TKD One screen: AI phone and text receptionist" loading="lazy" decoding="async" width="1440" height="900"></a>
+          <figcaption><strong>AI phone and text receptionist</strong><span>Answers families from the published schedule, books trial interest and hands pricing or anything uncertain to the front desk.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
   <article class="project-story">
     <section class="section case-section" id="problem">
       <div class="shell story-grid">
         <header><p class="section-kicker">Operational problem</p><h2>Where the workflow broke down.</h2></header>
         <div class="story-copy">
-          <ul class="clean-list"><li>Each studio ran its day across paper sign-in, spreadsheets, Google Forms, separate ID templates and a calendar tool, so the same student existed in several places that drifted apart.</li><li>Many studio owners are older, phone-only and more comfortable in Korean than English, so generic studio software and dense admin screens did not fit how they work.</li><li>Studios share some students and staff (for example two neighboring locations), but each studio still owns its own records, settings, prices and permissions.</li></ul>
+          <ul class="clean-list"><li>The first version solved one problem well: an Airtable base and Softr portals that let staff edit class schedules and events, published to each studio's website. Once the studios also needed students, attendance, ID cards, belt tests and recorded money across several locations, that setup could not enforce per-studio permissions or safe, audited saves.</li><li>Each studio ran its day across paper sign-in, spreadsheets, Google Forms, separate ID templates and a calendar tool, so the same student existed in several places that drifted apart.</li><li>Many studio owners are older, phone-only and more comfortable in Korean than English, so generic studio software and dense admin screens did not fit how they work.</li><li>Studios share some students and staff (for example two neighboring locations), but each studio still owns its own records, settings, prices and permissions.</li></ul>
           <div class="case-subsection"><h3>Constraints</h3><ul class="clean-list"><li>Real student, family and payment data never appears in this case study; every name, number and value shown here is fictional.</li><li>No card processing: money is recorded only after it is actually received, so the system can never charge a family by mistake.</li><li>A student's QR code must never change when a card is reprinted for a new belt, photo or design.</li><li>Each change ships to a protected test environment first and goes live only on the owner's instruction, with a one-step rollback recorded beforehand.</li></ul></div>
         </div>
       </div>
@@ -156,12 +209,28 @@
       <div class="shell story-grid">
         <header><p class="section-kicker">What I built</p><h2>A practical production-facing system.</h2><p class="section-summary">One phone-first staff app for check-in, students, ID cards, belt testing, enrollment, schedules and recorded payments</p></header>
         <div class="story-copy">
-          <ul class="clean-list"><li>Kept a dependency-light vanilla JavaScript front end on Cloudflare Pages so pages load fast on older phones and every screen can be released and rolled back on its own.</li><li>Put every read and write behind a Cloudflare Worker API that verifies the signed-in staff member and their studio assignments before touching data.</li><li>Stored data in Supabase Postgres with deny-by-default row-level security; business actions run as audited database functions that only the Worker can call.</li><li>Built ID cards, certificates and printed schedules as real PDFs with embedded fonts, exact card sizes and per-device print scaling, so studios print on their own printers.</li><li>Designed English, Korean and Spanish from the start, including Korean names on ID cards and Korean phonetic suggestions staff can review.</li></ul>
+          <ul class="clean-list"><li>Started fast with Airtable as the data store and Softr for staff portals, then, as the system expanded beyond schedules, brought in Supabase Postgres and moved one area at a time while keeping Airtable as a fallback and the public website widgets at the same addresses.</li><li>Kept a dependency-light vanilla JavaScript front end on Cloudflare Pages so pages load fast on older phones and every screen can be released and rolled back on its own.</li><li>Put every read and write behind a Cloudflare Worker API that verifies the signed-in staff member and their studio assignments before touching data.</li><li>Stored data in Supabase Postgres with deny-by-default row-level security; business actions run as audited database functions that only the Worker can call.</li><li>Built ID cards, certificates and printed schedules as real PDFs with embedded fonts, exact card sizes and per-device print scaling, so studios print on their own printers.</li><li>Designed English, Korean and Spanish from the start, including Korean names on ID cards and Korean phonetic suggestions staff can review.</li></ul>
           <div class="case-subsection"><h3>Users and stakeholders</h3><ul class="clean-list"><li>Studio owners and masters checking students in, editing records and recording payments from a phone.</li><li>Instructors and office staff doing high-volume work at a desk: rosters, imports, photo review and batch ID printing.</li><li>Front-desk kiosks where students check themselves in with a QR card or student number.</li><li>Parents completing trial, enrollment and renewal forms reached from each studio's website.</li></ul></div>
           <div class="case-subsection"><h3>Production supervision lens</h3><ul class="clean-list"><li>Turn evolving workflow behavior into clear operating steps and review expectations.</li><li>Keep status, blockers and exception reasons visible to production and technical partners.</li><li>Preserve human approval at decisions that affect creative output, readiness or destructive actions.</li><li>Release in small, reversible steps at the owner's pace, with a recorded rollback and nothing published, printed or sent without a person confirming it.</li></ul></div>
         </div>
       </div>
     </section>
+    <section class="section case-section section-ruled" id="history">
+    <div class="shell">
+      <div class="section-heading"><p class="section-kicker">How it grew</p><h2>From a no-code calendar to a production database.</h2></div>
+      <ol class="platform-timeline">
+        <li><span class="timeline-index">01</span><p class="timeline-period">Phase 1 · early 2026</p><h3>Airtable + Softr</h3><p>A class and event calendar. Airtable held the schedule, Softr portals gave staff a simple place to edit it, and a small Cloudflare Worker published it to each studio's Squarespace site in English and Spanish.</p></li><li><span class="timeline-index">02</span><p class="timeline-period">Phase 2</p><h3>The system expands</h3><p>Owners wanted students, attendance, ID cards, belt tests and recorded payments in the same place, for several studios that share some students but own their own records and prices. No-code tables could not enforce that safely.</p></li><li><span class="timeline-index">03</span><p class="timeline-period">Phase 3</p><h3>Supabase brought in</h3><p>Supabase Postgres became the system of record, with row-level security and audited database functions behind a Worker API. A custom staff app replaced the Softr portals area by area. Airtable stayed as a fallback during the move and the public widgets kept their addresses.</p></li><li><span class="timeline-index">04</span><p class="timeline-period">Today</p><h3>One platform, staged rollout</h3><p>Three studios live and built for eleven. New modules ship to a protected test site first and go live only when the owner says so, each with a one-step rollback.</p></li>
+      </ol>
+    </div>
+  </section>
+    <section class="section case-section feature-map-section" id="features">
+    <div class="shell">
+      <div class="section-heading"><p class="section-kicker">Everything it does</p><h2>Eight areas of a studio, one shared record.</h2></div>
+      <div class="feature-map">
+        <article><h3>Check-in and attendance</h3><ul><li>Staff search by name, number or parent phone</li><li>Camera QR scanning on a phone or tablet</li><li>Restricted self check-in kiosk</li><li>Class capacity, weekly class limits and visits without a class</li><li>Same-day Undo with an audit trail</li></ul></article><article><h3>Students and families</h3><ul><li>One record per student shared across sister studios</li><li>Family and contact editing with version checks</li><li>Vacation holds and medical credits</li><li>Private lessons, referrals and staff notes</li><li>Excel import and photo ZIP review with human matching</li></ul></article><article><h3>ID cards and printing</h3><ul><li>Six card designs plus a custom designer</li><li>Korean names on the card rail and background</li><li>Single, batch and card-printer PDFs</li><li>Per-device print scale and paper sizes</li><li>Stable QR that survives every reprint</li></ul></article><article><h3>Belt testing and tournaments</h3><ul><li>Monthly test rosters by day</li><li>Applications, fees and credits to a later test</li><li>Pass all with individual exceptions</li><li>Certificates and promoted IDs in one step</li><li>Tournament registrations, fees and results</li></ul></article><article><h3>Trials, enrollment and renewals</h3><ul><li>Public sign-up forms in three languages</li><li>Phone photo with on-device background removal</li><li>Typed signatures and frozen legal wording</li><li>1, 2 or 3 payment renewal plans</li><li>Separate staff approval before anything is sent</li></ul></article><article><h3>Money</h3><ul><li>Income book for cash, check, Zelle, Venmo and card</li><li>Automatic Zelle and Venmo email matching</li><li>Tuition reminders three days before due</li><li>Family discounts and split payments</li><li>Nothing is ever charged automatically</li></ul></article><article><h3>Staff and studios</h3><ul><li>Hours, deductions and pay review</li><li>Shift submission and owner approval</li><li>Role and studio permissions on the server</li><li>New studio setup wizard</li><li>Eleven studios, each owning its own settings</li></ul></article><article><h3>Website and communication</h3><ul><li>Class schedules and events published to Squarespace</li><li>Trial booking widget</li><li>AI phone and text receptionist with staff hand-off</li><li>Trial follow-up and renewal emails</li><li>English, Korean and Spanish throughout</li></ul></article>
+      </div>
+    </div>
+  </section>
     <section class="section case-section workflow-section" id="workflow">
       <div class="shell">
         <div class="section-heading"><p class="section-kicker">Workflow and architecture</p><h2>Who acts, what changes and what happens next.</h2></div>

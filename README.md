@@ -61,6 +61,7 @@ The interactive demos are public reconstructions with fictional internal-tool da
 - Reconciliation fixture rows are mirrored in `assets/data/reconciliation-fixtures.json`.
 - Sanitized code examples are collected in `assets/code/sanitized-excerpts.md`.
 - K-TKD One uses fictional students, numbers and values only, plus authorized public K-Taekwondo details and earlier public calendar imagery. No private hosts, project identifiers or records are included.
+- The K-TKD One platform tour images are redrawn mockups with fictional data. Their source is `scripts/mockups/ktkd-one/`: run `node scripts/mockups/ktkd-one/render.mjs` (needs Playwright), then `python3 scripts/mockups/ktkd-one/optimize.py` to refresh the WebP files in `scripts/source-assets/images/ktkd-one/`.
 
 ## Add Or Update A Project
 

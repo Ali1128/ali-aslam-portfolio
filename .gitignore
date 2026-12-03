@@ -31,3 +31,6 @@ secrets/
 # Editor state
 .vscode/
 .idea/
+
+# Intermediate mockup renders (WebP copies live in scripts/source-assets)
+scripts/mockups/**/.render/

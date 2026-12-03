@@ -3,6 +3,14 @@ RESUME
 SUMMARY
 Production operations and media workflow professional with experience across animation, VFX, streaming media, localization, digital distribution and post-production. Builds clear trackers, review systems, status reporting and lightweight tools for evolving creative workflows.
 
+SELECTED PROJECT
+K-TKD One - multi-studio Taekwondo operations platform (2026 - present)
+Product owner partner, system designer and AI-assisted builder
+- Designed and shipped a trilingual (English, Korean, Spanish) staff web app that runs daily administration for a Taekwondo studio network: check-in and kiosk, students and families, QR ID cards, belt testing and certificates, trials, renewals and signed agreements, recorded payments, staff pay and website schedules.
+- Started on Airtable and Softr; as the system expanded, brought in Supabase Postgres with row-level security and audited functions behind a Cloudflare Workers API, migrating one area at a time.
+- Built retry-safe saves, server-side studio permissions, automatic Zelle and Venmo email matching with staff review, and an AI phone and text receptionist that hands off to staff.
+- Released dozens of small, reversible updates through protected test previews, about 3,000 automated tests and a release guard with recorded rollback.
+
 EMPLOYMENT
 Crunchyroll - Media Operations
 April 2024 - January 2026
@@ -31,7 +39,7 @@ EDUCATION
 Santa Clara University - BA in Communication
 
 TOOLS
-ShotGrid, Ftrack, Airtable, Jira, Asana, Google Workspace, Microsoft Office, Aspera, AWS/S3, Google Cloud, JavaScript, Puppeteer, Python, FFmpeg, OpenCV, Maya, Adobe Creative Cloud, Gemini, Codex, Claude Code
+ShotGrid, Ftrack, Airtable, Softr, Supabase / Postgres, Cloudflare Workers and Pages, Jira, Asana, Google Workspace, Microsoft Office, Aspera, AWS/S3, Google Cloud, JavaScript, Puppeteer, Python, FFmpeg, OpenCV, Maya, Adobe Creative Cloud, Gemini, Codex, Claude Code
 
 LANGUAGES
 English, Urdu, Punjabi, Hindi

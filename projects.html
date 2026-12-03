@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Selected portfolio case studies for Ali Aslam.">
     <title>Projects | Ali Aslam</title>
-    <link rel="icon" href="data:,">
+    <meta property="og:title" content="Projects | Ali Aslam">
+    <meta property="og:description" content="Selected portfolio case studies for Ali Aslam.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ali1128.github.io/ali-aslam-portfolio/assets/images/og-card.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css?v=stage2-20260716f">
     <script src="script.js?v=stage2-20260716f" defer></script>
   </head>
@@ -36,10 +41,25 @@
     <div class="shell">
       <p class="eyebrow">Selected systems</p>
       <h1>Production workflow case studies.</h1>
-      <p>Working tools, experimental prototypes and sanitized public reconstructions across asset tracking, browser automation, media review and AI-assisted production support.</p>
+      <p>A live operations platform, working tools, experimental prototypes and sanitized public reconstructions across asset tracking, browser automation, media review and AI-assisted production support.</p>
     </div>
   </section>
   <section class="section">
+    <div class="shell">
+      <div class="section-heading"><p class="section-kicker">Flagship build</p><h2>A live platform that runs a studio network every day.</h2></div>
+      <article class="flagship-card">
+        <a class="flagship-card-image" href="projects/ktkd-one/index.html"><img src="assets/images/ktkd-one/home.webp" alt="Fictional K-TKD One Home screen" width="1440" height="900" loading="lazy" decoding="async"></a>
+        <div class="flagship-card-body">
+          <span class="status-badge">Live production platform in staged rollout</span>
+          <h3>K-TKD One: Multi-Studio Taekwondo Operations Platform</h3>
+          <p>Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios. It began on Airtable and Softr; as the system expanded, Supabase was brought in as the database underneath it.</p>
+          <div class="tag-list"><span>JavaScript (ES modules)</span><span>Cloudflare Workers</span><span>Supabase Postgres</span><span>Airtable + Softr (first version)</span><span>Cloudflare Pages</span><span>TypeScript</span></div>
+          <div class="hero-actions"><a class="button button-primary" href="projects/ktkd-one/index.html">Read the case study</a><a class="button button-secondary" href="demos/ktkd-one/index.html">Try the demo</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="section section-ruled">
     <div class="shell">
       <div class="section-heading"><p class="section-kicker">Core workflow systems</p><h2>Assets, readiness, review and production data.</h2></div>
       <div class="project-index-grid"><article class="project-card">
@@ -75,7 +95,7 @@
   </article><article class="project-card">
     <a class="project-card-link" href="projects/video-version-comparison/index.html">
       <span class="project-visual project-visual-image project-preview">
-      <img src="assets/images/vmaf-anime-comparison.png" alt="Original anime-style reference and compressed-frame quality comparison">
+      <img src="assets/images/vmaf-anime-comparison.jpg" alt="Original anime-style reference and compressed-frame quality comparison">
     </span>
       <span class="project-card-body">
         <span class="status-badge">Working prototype with preserved output; public demo reconstructed</span>
@@ -89,7 +109,7 @@
   </article><article class="project-card">
     <a class="project-card-link" href="projects/op-ed-detection/index.html">
       <span class="project-visual project-visual-image project-preview">
-      <img src="assets/images/op-ed-anime-sequence.png" alt="Three original anime-style frames representing recap, opening and ending sequences">
+      <img src="assets/images/op-ed-anime-sequence.jpg" alt="Three original anime-style frames representing recap, opening and ending sequences">
     </span>
       <span class="project-card-body">
         <span class="status-badge">Experimental season-level prototype</span>
@@ -105,22 +125,8 @@
   </section>
   <section class="section section-ruled">
     <div class="shell">
-      <div class="section-heading"><p class="section-kicker">Additional systems</p><h2>Scheduling and instructional-media experiments.</h2></div>
+      <div class="section-heading"><p class="section-kicker">Additional systems</p><h2>Instructional-media experiments.</h2></div>
       <div class="project-index-grid"><article class="project-card">
-    <a class="project-card-link" href="projects/ktkd-one/index.html">
-      <span class="project-visual project-visual-image project-visual-ktkd-image project-preview">
-      <img src="assets/images/ktkd-one-preview.svg" alt="Fictional K-TKD One check-in list beside a sample student ID card">
-    </span>
-      <span class="project-card-body">
-        <span class="status-badge">Live production platform in staged rollout</span>
-        <h3>K-TKD One: Multi-Studio Taekwondo Operations Platform</h3>
-        <p>Replaced a patchwork of spreadsheets, forms and separate tools with one trilingual (English, Korean, Spanish) web app that runs daily administration for a network of Korean Taekwondo studios.</p>
-        <strong>One app for the studio day, with permissions and safe saves enforced on the server.</strong>
-        <div class="tag-list"><span>JavaScript (ES modules)</span><span>Cloudflare Pages</span><span>Cloudflare Workers</span><span>TypeScript</span></div>
-        <span class="card-case-link">View case study <span aria-hidden="true">&rarr;</span></span>
-      </span>
-    </a>
-  </article><article class="project-card">
     <a class="project-card-link" href="projects/ktaekwondo-keyframes/index.html">
       <span class="project-visual project-visual-image project-visual-keyframe-image project-preview">
       <img src="assets/images/ktaekwondo-keyframe-03.jpg" alt="Annotated Taekwondo instructional keyframe">
