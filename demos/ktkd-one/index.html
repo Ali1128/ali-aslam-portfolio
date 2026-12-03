@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Fictional interactive demo of the K-TKD One multi-studio Taekwondo front desk: check-in, stable-QR ID cards, belt testing and three languages.">
+    <title>K-TKD One Demo | Ali Aslam</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../../styles.css?v=stage2-20260716f">
+    <script src="../../script.js?v=stage2-20260716f" defer></script>
+  </head>
+  <body data-page="projects">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header" data-site-header>
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="../../index.html" aria-label="Ali Aslam home">
+        <span class="brand-copy"><strong>Ali Aslam</strong><small>Production Workflow Systems</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="../../index.html#work" data-nav="projects" aria-current="page">Work</a><a href="../../about.html" data-nav="about">About</a><a href="../../docs/resume.txt" data-nav="resume">Resume</a>
+        <span class="nav-contact-actions" aria-label="Professional links">
+          <a class="nav-action" href="https://github.com/Ali1128/ali-aslam-portfolio" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-action" href="https://www.linkedin.com/in/aliaslam2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </span>
+      </div>
+    </nav>
+  </header>
+    <main id="main">
+      <section class="page-hero">
+    <div class="shell">
+      <p class="eyebrow">Interactive demo · fictional data</p>
+      <h1>K-TKD One front desk</h1>
+      <p>A fictional reconstruction of the studio operations app. The real system needs a staff sign-in, so this demo uses invented students and values. Try checking someone in and undoing it, scanning the same card twice, promoting a belt and reprinting the ID, approving a belt test, or switching to Korean or Spanish.</p>
+    </div>
+  </section>
+  <section class="section project-demonstration" id="demonstration">
+    <div class="shell">
+      <section class="demo-panel calendar-demo ktkd-demo" data-ktkd-demo aria-label="K-TKD One fictional front-desk demo">
+    <div class="demo-panel-header">
+      <div>
+        <p class="demo-kicker">Fictional reconstruction</p>
+        <h2>Studio operations workspace</h2>
+      </div>
+      <a class="button button-primary" href="../../projects/ktkd-one/index.html">Read the case study</a>
+    </div>
+    <p class="demo-values-note">Fictional demonstration values. No real students, families, payments, credentials or private configuration are shown.</p>
+    <div class="calendar-dashboard">
+      <div class="calendar-dashboard-toolbar">
+        <div>
+          <span class="calendar-console-label">K-TKD One / staff workspace</span>
+          <strong data-ktkd-i18n="title">Front desk</strong>
+        </div>
+        <div class="calendar-toolbar-controls">
+          <label><span data-ktkd-i18n="language">Language</span><select data-ktkd-lang aria-label="Choose demo language"><option value="en">English</option><option value="ko">한국어</option><option value="es">Español</option></select></label>
+          <label><span data-ktkd-i18n="studio">Studio</span><select data-ktkd-studio aria-label="Choose demo studio"><option>Pasadena</option><option>Glendale</option><option>Chatsworth</option></select></label>
+        </div>
+      </div>
+      <div class="calendar-summary-grid" aria-label="Demo studio summary">
+        <div><span data-ktkd-i18n="checkedInToday">Checked in today</span><strong data-ktkd-count>1</strong><small data-ktkd-i18n="uniqueStudents">unique students</small></div>
+        <div><span data-ktkd-i18n="classesToday">Classes today</span><strong>6</strong><small data-ktkd-i18n="capacity">20 per class, trials included</small></div>
+        <div><span data-ktkd-i18n="idsToPrint">IDs to print</span><strong data-ktkd-print>0</strong><small data-ktkd-i18n="afterPromotion">after rank changes</small></div>
+        <div><span data-ktkd-i18n="nextTest">Next belt test</span><strong>Dec 18</strong><small data-ktkd-i18n="fictional">fictional date</small></div>
+      </div>
+      <div class="calendar-dashboard-grid">
+        <section class="calendar-operator-panel" aria-labelledby="ktkd-operator-title">
+          <div class="calendar-panel-heading"><div><span class="calendar-panel-kicker" data-ktkd-i18n="staffView">Staff view</span><h3 id="ktkd-operator-title" data-ktkd-i18n="today">Today</h3></div><span class="calendar-state" data-ktkd-status aria-live="polite">Ready</span></div>
+          <div class="calendar-view-tabs" role="tablist" aria-label="Workspace views">
+            <button type="button" role="tab" aria-selected="true" class="is-active" data-ktkd-view="checkin" data-ktkd-i18n="tabCheckin">Check in</button>
+            <button type="button" role="tab" aria-selected="false" data-ktkd-view="id" data-ktkd-i18n="tabId">ID card</button>
+            <button type="button" role="tab" aria-selected="false" data-ktkd-view="testing" data-ktkd-i18n="tabTesting">Belt test</button>
+          </div>
+          <div class="calendar-view-panel is-active" data-ktkd-panel="checkin">
+            <div class="calendar-date-row"><strong data-ktkd-class>6:00 PM · Intermediate</strong><span data-ktkd-i18n="searchHint">Search or scan</span></div>
+            <div class="calendar-event-list" data-ktkd-roster></div>
+          </div>
+          <div class="calendar-view-panel" data-ktkd-panel="id" hidden>
+            <div class="ktkd-id-layout">
+              <div class="ktkd-id-card" data-ktkd-card>
+                <span class="ktkd-id-rail" aria-hidden="true">알렉스 김</span>
+                <div class="ktkd-id-body">
+                  <span class="ktkd-id-photo" aria-hidden="true"></span>
+                  <strong>Alex Kim</strong>
+                  <span class="ktkd-id-number">P-0142</span>
+                  <span class="ktkd-id-belt" data-ktkd-belt-bar></span>
+                  <span class="ktkd-id-rank" data-ktkd-belt-name>Yellow belt</span>
+                  <span class="ktkd-id-qr" data-ktkd-qr role="img" aria-label="Fictional QR pattern that stays the same on every reprint"></span>
+                </div>
+              </div>
+              <div class="ktkd-id-controls">
+                <p data-ktkd-i18n="idExplain">The QR identifies the student, not the card. Rank, photo, design and dates can change and be reprinted without replacing it.</p>
+                <dl><div><dt data-ktkd-i18n="qrToken">QR credential</dt><dd><code>KQ-7F3A-91C2</code></dd></div><div><dt data-ktkd-i18n="reprints">Reprints</dt><dd data-ktkd-reprints>0</dd></div></dl>
+                <button class="button button-secondary" type="button" data-ktkd-promote data-ktkd-i18n="promote">Promote and reprint</button>
+              </div>
+            </div>
+          </div>
+          <div class="calendar-view-panel" data-ktkd-panel="testing" hidden>
+            <div class="calendar-date-row"><strong data-ktkd-i18n="testDay">Saturday test · color belts</strong><button type="button" class="calendar-edit" data-ktkd-pass-all data-ktkd-i18n="passAll">Pass all</button></div>
+            <div class="calendar-event-list" data-ktkd-testers></div>
+            <button class="button button-primary ktkd-approve" type="button" data-ktkd-approve disabled data-ktkd-i18n="approve">Approve and print certificates + IDs</button>
+          </div>
+        </section>
+        <aside class="calendar-public-panel" aria-labelledby="ktkd-kiosk-title">
+          <div class="calendar-panel-heading"><div><span class="calendar-panel-kicker" data-ktkd-i18n="kioskKicker">Kiosk view</span><h3 id="ktkd-kiosk-title" data-ktkd-i18n="kioskTitle">What the front desk shows</h3></div><span class="calendar-live-dot" data-ktkd-i18n="minimal">Minimal data</span></div>
+          <div class="ktkd-kiosk" data-ktkd-kiosk>
+            <span class="ktkd-kiosk-initials" data-ktkd-kiosk-initials>AK</span>
+            <strong data-ktkd-kiosk-name>Alex K.</strong>
+            <span data-ktkd-kiosk-message>Welcome! You're checked in.</span>
+          </div>
+          <button class="button button-secondary ktkd-rescan" type="button" data-ktkd-rescan data-ktkd-i18n="rescan">Scan the same card again</button>
+          <p class="calendar-panel-note" data-ktkd-i18n="kioskNote">The kiosk never receives contact details, fees or admin data.</p>
+        </aside>
+      </div>
+      <div class="calendar-dashboard-footer">
+        <div><span class="calendar-panel-kicker" data-ktkd-i18n="auditLog">Audit log</span><strong data-ktkd-log aria-live="polite">Alex Kim checked in · request saved once</strong></div>
+        <ol><li><b>01</b><span data-ktkd-i18n="step1">Request ID created</span></li><li><b>02</b><span data-ktkd-i18n="step2">Studio permission checked</span></li><li><b>03</b><span data-ktkd-i18n="step3">Saved once, with Undo</span></li></ol>
+      </div>
+    </div>
+    <div class="calendar-architecture-strip" aria-label="K-TKD One system flow"><span><b>01</b>Staff app</span><i>→</i><span><b>02</b>Worker API</span><i>→</i><span><b>03</b>Postgres functions + RLS</span><i>→</i><span><b>04</b>Kiosk, PDFs and public widgets</span></div>
+  </section>
+    </div>
+  </section>
+    </main>
+    <footer class="site-footer">
+    <div class="shell footer-main">
+      <div>
+        <p class="footer-title">Ali Aslam</p>
+        <p>Production operations, creative technology and human-in-the-loop workflow design.</p>
+      </div>
+      <nav class="footer-links" aria-label="Professional links">
+        <a href="https://www.linkedin.com/in/aliaslam2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Ali1128/ali-aslam-portfolio" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+    <div class="shell footer-bottom">
+      <span>&copy; <span data-current-year></span> Ali Aslam.</span>
+    </div>
+  </footer>
+  </body>
+</html>

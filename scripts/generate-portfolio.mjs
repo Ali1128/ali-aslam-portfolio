@@ -1330,14 +1330,17 @@ function opedDemo() {
   </section>`;
 }
 
-function ktkdOneDemo() {
+function ktkdOneDemo({ standalone = false } = {}) {
+  const headerLink = standalone
+    ? `<a class="button button-primary" href="../../projects/ktkd-one/index.html">Read the case study</a>`
+    : `<a class="button button-primary" href="../../demos/ktkd-one/index.html">Open full-screen demo</a>`;
   return `<section class="demo-panel calendar-demo ktkd-demo" data-ktkd-demo aria-label="K-TKD One fictional front-desk demo">
     <div class="demo-panel-header">
       <div>
         <p class="demo-kicker">Fictional reconstruction</p>
         <h2>Studio operations workspace</h2>
       </div>
-      <a class="button button-primary" href="https://www.k-taekwondo.com/test" target="_blank" rel="noopener noreferrer">Public schedule widget</a>
+      ${headerLink}
     </div>
     <p class="demo-values-note">Fictional demonstration values. No real students, families, payments, credentials or private configuration are shown.</p>
     <div class="calendar-dashboard">
@@ -3041,7 +3044,6 @@ const envExample = `# This static portfolio does not require runtime environment
 # Keep private credentials out of this repository.
 
 PUBLIC_PORTFOLIO_URL=
-PUBLIC_KTAEKWONDO_TEST_URL=https://www.k-taekwondo.com/test
 `;
 
 const gitignore = `.DS_Store
@@ -3125,8 +3127,32 @@ Standalone demos are self-contained and GitHub Pages compatible.
 - media-inventory-console/index.html: sanitized interactive reconstruction of a season-level media inventory overlay.
 - file-linking-search/index.html: sanitized reconstruction of a hydrated search layer inside a file-linking modal.
 - asset-status-reconciliation/index.html: sanitized reconstruction of browser-based ingest verification and scoped tracker updates.
+- ktkd-one/index.html: fictional reconstruction of the K-TKD One front desk (check-in with Undo, stable-QR ID reprint, belt-test approval, kiosk view, English/Korean/Spanish).
 
 All titles, filenames, paths, IDs, people and workflow records are fictional. No private selectors, credentials, cookies, tokens or session identifiers are included.`;
+
+function ktkdOneDemoPage() {
+  const body = `<section class="page-hero">
+    <div class="shell">
+      <p class="eyebrow">Interactive demo · fictional data</p>
+      <h1>K-TKD One front desk</h1>
+      <p>A fictional reconstruction of the studio operations app. The real system needs a staff sign-in, so this demo uses invented students and values. Try checking someone in and undoing it, scanning the same card twice, promoting a belt and reprinting the ID, approving a belt test, or switching to Korean or Spanish.</p>
+    </div>
+  </section>
+  <section class="section project-demonstration" id="demonstration">
+    <div class="shell">
+      ${ktkdOneDemo({ standalone: true })}
+    </div>
+  </section>`;
+
+  return layout({
+    title: "K-TKD One Demo | Ali Aslam",
+    description: "Fictional interactive demo of the K-TKD One multi-studio Taekwondo front desk: check-in, stable-QR ID cards, belt testing and three languages.",
+    active: "projects",
+    prefix: "../../",
+    body
+  });
+}
 
 function mergedFileLinkingPage() {
   const body = `<section class="page-hero">
@@ -3232,6 +3258,7 @@ for (const project of publicProjects) {
 }
 write("projects/file-linking-search/index.html", mergedFileLinkingPage());
 write("projects/ktaekwondo-calendar/index.html", movedPage("K-TKD One", "../ktkd-one/index.html"));
+write("demos/ktkd-one/index.html", ktkdOneDemoPage());
 
 const brokenReferences = validateGeneratedReferences();
 
@@ -3243,5 +3270,5 @@ if (brokenReferences.length) {
   process.exit(1);
 }
 
-console.log(`Generated ${publicProjects.length} project case studies, 3 standalone demos and shared site files.`);
+console.log(`Generated ${publicProjects.length} project case studies, 4 standalone demos and shared site files.`);
 console.log("Broken references: 0");
