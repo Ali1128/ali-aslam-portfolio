@@ -4,16 +4,22 @@ Static GitHub Pages portfolio for Ali Aslam, focused on media operations systems
 
 The portfolio uses plain HTML, CSS and vanilla JavaScript. There is no framework, backend or package install. The generator in `scripts/generate-portfolio.mjs` rebuilds the pages, copies every required public demo and image, validates local references and fails when an asset is missing.
 
-Repository reference: <https://github.com/Ali1128/ali-aslam-portfolio>
+**Live site: <https://ali1128.github.io/ali-aslam-portfolio/>**
 
-## Project List
+Repository: <https://github.com/Ali1128/ali-aslam-portfolio>
 
-- Media Inventory Operations Console
-- Asset Status Reconciliation
-- VMAF Video Quality Check
-- Anime OP/ED Timecodes
-- K-TKD One (multi-studio Taekwondo operations platform)
-- Instructional Keyframes
+## Projects
+
+| Project | What it is | Links |
+| --- | --- | --- |
+| Media Inventory Operations Console | Season inventory search, hydration, export and confirmed asset actions | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/media-inventory-console/) · [Live demo](https://ali1128.github.io/ali-aslam-portfolio/demos/media-inventory-console/) |
+| Asset Status Reconciliation | Checks completed ingest state against tracker requirements and updates only verified matches | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/asset-reconciliation/) · [Live demo](https://ali1128.github.io/ali-aslam-portfolio/demos/asset-status-reconciliation/) |
+| VMAF Video Quality Check | Objective source-versus-transcode comparison with review ranges and sync checks | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/video-version-comparison/) |
+| Anime OP/ED Timecodes | Candidate opening and ending boundaries with human approval before final timestamps | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/op-ed-detection/) |
+| K-TKD One | Trilingual (English, Korean, Spanish) operations app for a network of Taekwondo studios | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/ktkd-one/) · [Live demo](https://ali1128.github.io/ali-aslam-portfolio/demos/ktkd-one/) |
+| Instructional Keyframes | Computer-vision experiment that picks representative instructional frames from martial-arts videos | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/ktaekwondo-keyframes/) |
+
+Every demo runs in the browser with fictional data. No sign-in is needed.
 
 ## File Structure
 
