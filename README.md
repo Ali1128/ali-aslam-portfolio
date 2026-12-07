@@ -12,14 +12,14 @@ Repository: <https://github.com/Ali1128/ali-aslam-portfolio>
 
 | Project | What it is | Links |
 | --- | --- | --- |
-| Media Inventory Operations Console | Season inventory search, hydration, export and confirmed asset actions | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/media-inventory-console/) · [Live demo](https://ali1128.github.io/ali-aslam-portfolio/demos/media-inventory-console/) |
-| Asset Status Reconciliation | Checks completed ingest state against tracker requirements and updates only verified matches | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/asset-reconciliation/) · [Live demo](https://ali1128.github.io/ali-aslam-portfolio/demos/asset-status-reconciliation/) |
-| VMAF Video Quality Check | Objective source-versus-transcode comparison with review ranges and sync checks | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/video-version-comparison/) |
-| Anime OP/ED Timecodes | Candidate opening and ending boundaries with human approval before final timestamps | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/op-ed-detection/) |
-| K-TKD One | Trilingual (English, Korean, Spanish) operations app for a network of Taekwondo studios | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/ktkd-one/) · [Live demo](https://ali1128.github.io/ali-aslam-portfolio/demos/ktkd-one/) |
-| Instructional Keyframes | Computer-vision experiment that picks representative instructional frames from martial-arts videos | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/ktaekwondo-keyframes/) |
+| Media Inventory Operations Console | Season inventory search, hydration, export and confirmed asset actions | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/media-inventory-console/) · [Code](https://github.com/Ali1128/media-inventory-console) · [Live demo](https://ali1128.github.io/ali-aslam-portfolio/demos/media-inventory-console/) |
+| Asset Status Reconciliation | Checks completed ingest state against tracker requirements and updates only verified matches | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/asset-reconciliation/) · [Code](https://github.com/Ali1128/asset-status-reconciliation) · [Live demo](https://ali1128.github.io/ali-aslam-portfolio/demos/asset-status-reconciliation/) |
+| VMAF Video Quality Check | Objective source-versus-transcode comparison with review ranges and sync checks | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/video-version-comparison/) · [Code](https://github.com/Ali1128/vmaf-video-quality-check) |
+| Anime OP/ED Timecodes | Candidate opening and ending boundaries with human approval before final timestamps | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/op-ed-detection/) · [Code](https://github.com/Ali1128/anime-op-ed-timecodes) |
+| K-TKD One | Trilingual (English, Korean, Spanish) operations app for a network of Taekwondo studios | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/ktkd-one/) · [Code](https://github.com/Ali1128/ktkd-one) · [Live demo](https://ali1128.github.io/ali-aslam-portfolio/demos/ktkd-one/) |
+| Instructional Keyframes | Computer-vision experiment that picks representative instructional frames from martial-arts videos | [Case study](https://ali1128.github.io/ali-aslam-portfolio/projects/ktaekwondo-keyframes/) · [Code](https://github.com/Ali1128/instructional-keyframes) |
 
-Every demo runs in the browser with fictional data. No sign-in is needed.
+Every demo runs in the browser with fictional data. No sign-in is needed. Each Code link is a runnable repository with synthetic sample data and tests.
 
 ## File Structure
 
